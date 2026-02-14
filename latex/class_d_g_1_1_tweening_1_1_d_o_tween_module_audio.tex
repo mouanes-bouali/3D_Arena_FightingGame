@@ -1,0 +1,245 @@
+\doxysection{DG.\+Tweening.\+DOTween\+Module\+Audio Class Reference}
+\hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio}{}\label{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio}\index{DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}}
+
+
+Collaboration diagram for DG.\+Tweening.\+DOTween\+Module\+Audio:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=225pt]{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static Tweener\+Core$<$ float, float, Float\+Options $>$ \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a6b8452bedf6d6fcea3834449d28a199a}{DOFade}} (this Audio\+Source target, float end\+Value, float duration)
+\begin{DoxyCompactList}\small\item\em Tweens an Audio\+Source\textquotesingle{}s volume to the given value. Also stores the Audio\+Source as the tween\textquotesingle{}s target so it can be used for filtered operations. \end{DoxyCompactList}\item 
+static Tweener\+Core$<$ float, float, Float\+Options $>$ \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a09381bdaeb7d39b978b8be8c368151ca}{DOPitch}} (this Audio\+Source target, float end\+Value, float duration)
+\begin{DoxyCompactList}\small\item\em Tweens an Audio\+Source\textquotesingle{}s pitch to the given value. Also stores the Audio\+Source as the tween\textquotesingle{}s target so it can be used for filtered operations. \end{DoxyCompactList}\item 
+static Tweener\+Core$<$ float, float, Float\+Options $>$ \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_af57aa063a22dab2d543331dd09fc3b71}{DOSet\+Float}} (this Audio\+Mixer target, string float\+Name, float end\+Value, float duration)
+\begin{DoxyCompactList}\small\item\em Tweens an Audio\+Mixer\textquotesingle{}s exposed float to the given value. Also stores the Audio\+Mixer as the tween\textquotesingle{}s target so it can be used for filtered operations. Note that you need to manually expose a float in an Audio\+Mixer\+Group in order to be able to tween it from an Audio\+Mixer. \end{DoxyCompactList}\item 
+static int \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a32671396a496c7a937603a2b02f44a15}{DOComplete}} (this Audio\+Mixer target, bool with\+Callbacks=false)
+\begin{DoxyCompactList}\small\item\em Completes all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens completed (meaning the tweens that don\textquotesingle{}t have infinite loops and were not already complete). \end{DoxyCompactList}\item 
+static int \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_aa7a3d5ab6e117182b8b439ccd9d02640}{DOKill}} (this Audio\+Mixer target, bool complete=false)
+\begin{DoxyCompactList}\small\item\em Kills all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens killed. \end{DoxyCompactList}\item 
+static int \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_acb48b4fb973c97e97089694fdb3a1bd2}{DOFlip}} (this Audio\+Mixer target)
+\begin{DoxyCompactList}\small\item\em Flips the direction (backwards if it was going forward or viceversa) of all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens flipped. \end{DoxyCompactList}\item 
+static int \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_ae663a5b056d4a0a1f53a8669dc3f66f7}{DOGoto}} (this Audio\+Mixer target, float to, bool and\+Play=false)
+\begin{DoxyCompactList}\small\item\em Sends to the given position all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens involved. \end{DoxyCompactList}\item 
+static int \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_ae2f344f469d6eabb16c8da32e8fb829e}{DOPause}} (this Audio\+Mixer target)
+\begin{DoxyCompactList}\small\item\em Pauses all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens paused. \end{DoxyCompactList}\item 
+static int \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a8ec002dcd7d373b85afbd411f743a4de}{DOPlay}} (this Audio\+Mixer target)
+\begin{DoxyCompactList}\small\item\em Plays all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens played. \end{DoxyCompactList}\item 
+static int \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_abd55ef531a264b1c8106537017ca9e84}{DOPlay\+Backwards}} (this Audio\+Mixer target)
+\begin{DoxyCompactList}\small\item\em Plays backwards all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens played. \end{DoxyCompactList}\item 
+static int \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_ac12997fb2dd7f6f95ecfd997399f74a1}{DOPlay\+Forward}} (this Audio\+Mixer target)
+\begin{DoxyCompactList}\small\item\em Plays forward all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens played. \end{DoxyCompactList}\item 
+static int \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a4002dda18e507e3a3cda23ade47f7d21}{DORestart}} (this Audio\+Mixer target)
+\begin{DoxyCompactList}\small\item\em Restarts all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens restarted. \end{DoxyCompactList}\item 
+static int \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_ae7c7b48e67c3ff704efdb46f95bbdf0d}{DORewind}} (this Audio\+Mixer target)
+\begin{DoxyCompactList}\small\item\em Rewinds all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens rewinded. \end{DoxyCompactList}\item 
+static int \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a360d2659873c2708520a0cbf67cb0e9b}{DOSmooth\+Rewind}} (this Audio\+Mixer target)
+\begin{DoxyCompactList}\small\item\em Smoothly rewinds all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens rewinded. \end{DoxyCompactList}\item 
+static int \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_adee92d3de9199e2916542260581dbdcc}{DOToggle\+Pause}} (this Audio\+Mixer target)
+\begin{DoxyCompactList}\small\item\em Toggles the paused state (plays if it was paused, pauses if it was playing) of all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens involved. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a32671396a496c7a937603a2b02f44a15}\index{DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}!DOComplete@{DOComplete}}
+\index{DOComplete@{DOComplete}!DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}}
+\doxysubsubsection{\texorpdfstring{DOComplete()}{DOComplete()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a32671396a496c7a937603a2b02f44a15} 
+int DG.\+Tweening.\+DOTween\+Module\+Audio.\+DOComplete (\begin{DoxyParamCaption}\item[{this Audio\+Mixer}]{target}{, }\item[{bool}]{with\+Callbacks}{ = {\ttfamily false}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Completes all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens completed (meaning the tweens that don\textquotesingle{}t have infinite loops and were not already complete). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em with\+Callbacks} & For Sequences only:\+ if TRUE also internal Sequence callbacks will be fired, otherwise they will be ignored\\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a6b8452bedf6d6fcea3834449d28a199a}\index{DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}!DOFade@{DOFade}}
+\index{DOFade@{DOFade}!DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}}
+\doxysubsubsection{\texorpdfstring{DOFade()}{DOFade()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a6b8452bedf6d6fcea3834449d28a199a} 
+Tweener\+Core$<$ float, float, Float\+Options $>$ DG.\+Tweening.\+DOTween\+Module\+Audio.\+DOFade (\begin{DoxyParamCaption}\item[{this Audio\+Source}]{target}{, }\item[{float}]{end\+Value}{, }\item[{float}]{duration}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Tweens an Audio\+Source\textquotesingle{}s volume to the given value. Also stores the Audio\+Source as the tween\textquotesingle{}s target so it can be used for filtered operations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em end\+Value} & The end value to reach (0 to 1)\\
+\hline
+{\em duration} & The duration of the tween\\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_acb48b4fb973c97e97089694fdb3a1bd2}\index{DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}!DOFlip@{DOFlip}}
+\index{DOFlip@{DOFlip}!DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}}
+\doxysubsubsection{\texorpdfstring{DOFlip()}{DOFlip()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_acb48b4fb973c97e97089694fdb3a1bd2} 
+int DG.\+Tweening.\+DOTween\+Module\+Audio.\+DOFlip (\begin{DoxyParamCaption}\item[{this Audio\+Mixer}]{target}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Flips the direction (backwards if it was going forward or viceversa) of all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens flipped. 
+
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_ae663a5b056d4a0a1f53a8669dc3f66f7}\index{DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}!DOGoto@{DOGoto}}
+\index{DOGoto@{DOGoto}!DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}}
+\doxysubsubsection{\texorpdfstring{DOGoto()}{DOGoto()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_ae663a5b056d4a0a1f53a8669dc3f66f7} 
+int DG.\+Tweening.\+DOTween\+Module\+Audio.\+DOGoto (\begin{DoxyParamCaption}\item[{this Audio\+Mixer}]{target}{, }\item[{float}]{to}{, }\item[{bool}]{and\+Play}{ = {\ttfamily false}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Sends to the given position all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens involved. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em to} & Time position to reach (if higher than the whole tween duration the tween will simply reach its end)\\
+\hline
+{\em and\+Play} & If TRUE will play the tween after reaching the given position, otherwise it will pause it\\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_aa7a3d5ab6e117182b8b439ccd9d02640}\index{DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}!DOKill@{DOKill}}
+\index{DOKill@{DOKill}!DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}}
+\doxysubsubsection{\texorpdfstring{DOKill()}{DOKill()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_aa7a3d5ab6e117182b8b439ccd9d02640} 
+int DG.\+Tweening.\+DOTween\+Module\+Audio.\+DOKill (\begin{DoxyParamCaption}\item[{this Audio\+Mixer}]{target}{, }\item[{bool}]{complete}{ = {\ttfamily false}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Kills all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens killed. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em complete} & If TRUE completes the tween before killing it\\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_ae2f344f469d6eabb16c8da32e8fb829e}\index{DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}!DOPause@{DOPause}}
+\index{DOPause@{DOPause}!DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}}
+\doxysubsubsection{\texorpdfstring{DOPause()}{DOPause()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_ae2f344f469d6eabb16c8da32e8fb829e} 
+int DG.\+Tweening.\+DOTween\+Module\+Audio.\+DOPause (\begin{DoxyParamCaption}\item[{this Audio\+Mixer}]{target}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Pauses all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens paused. 
+
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a09381bdaeb7d39b978b8be8c368151ca}\index{DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}!DOPitch@{DOPitch}}
+\index{DOPitch@{DOPitch}!DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}}
+\doxysubsubsection{\texorpdfstring{DOPitch()}{DOPitch()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a09381bdaeb7d39b978b8be8c368151ca} 
+Tweener\+Core$<$ float, float, Float\+Options $>$ DG.\+Tweening.\+DOTween\+Module\+Audio.\+DOPitch (\begin{DoxyParamCaption}\item[{this Audio\+Source}]{target}{, }\item[{float}]{end\+Value}{, }\item[{float}]{duration}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Tweens an Audio\+Source\textquotesingle{}s pitch to the given value. Also stores the Audio\+Source as the tween\textquotesingle{}s target so it can be used for filtered operations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em end\+Value} & The end value to reach\\
+\hline
+{\em duration} & The duration of the tween\\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a8ec002dcd7d373b85afbd411f743a4de}\index{DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}!DOPlay@{DOPlay}}
+\index{DOPlay@{DOPlay}!DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}}
+\doxysubsubsection{\texorpdfstring{DOPlay()}{DOPlay()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a8ec002dcd7d373b85afbd411f743a4de} 
+int DG.\+Tweening.\+DOTween\+Module\+Audio.\+DOPlay (\begin{DoxyParamCaption}\item[{this Audio\+Mixer}]{target}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Plays all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens played. 
+
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_abd55ef531a264b1c8106537017ca9e84}\index{DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}!DOPlayBackwards@{DOPlayBackwards}}
+\index{DOPlayBackwards@{DOPlayBackwards}!DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}}
+\doxysubsubsection{\texorpdfstring{DOPlayBackwards()}{DOPlayBackwards()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_abd55ef531a264b1c8106537017ca9e84} 
+int DG.\+Tweening.\+DOTween\+Module\+Audio.\+DOPlay\+Backwards (\begin{DoxyParamCaption}\item[{this Audio\+Mixer}]{target}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Plays backwards all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens played. 
+
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_ac12997fb2dd7f6f95ecfd997399f74a1}\index{DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}!DOPlayForward@{DOPlayForward}}
+\index{DOPlayForward@{DOPlayForward}!DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}}
+\doxysubsubsection{\texorpdfstring{DOPlayForward()}{DOPlayForward()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_ac12997fb2dd7f6f95ecfd997399f74a1} 
+int DG.\+Tweening.\+DOTween\+Module\+Audio.\+DOPlay\+Forward (\begin{DoxyParamCaption}\item[{this Audio\+Mixer}]{target}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Plays forward all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens played. 
+
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a4002dda18e507e3a3cda23ade47f7d21}\index{DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}!DORestart@{DORestart}}
+\index{DORestart@{DORestart}!DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}}
+\doxysubsubsection{\texorpdfstring{DORestart()}{DORestart()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a4002dda18e507e3a3cda23ade47f7d21} 
+int DG.\+Tweening.\+DOTween\+Module\+Audio.\+DORestart (\begin{DoxyParamCaption}\item[{this Audio\+Mixer}]{target}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Restarts all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens restarted. 
+
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_ae7c7b48e67c3ff704efdb46f95bbdf0d}\index{DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}!DORewind@{DORewind}}
+\index{DORewind@{DORewind}!DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}}
+\doxysubsubsection{\texorpdfstring{DORewind()}{DORewind()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_ae7c7b48e67c3ff704efdb46f95bbdf0d} 
+int DG.\+Tweening.\+DOTween\+Module\+Audio.\+DORewind (\begin{DoxyParamCaption}\item[{this Audio\+Mixer}]{target}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Rewinds all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens rewinded. 
+
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_af57aa063a22dab2d543331dd09fc3b71}\index{DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}!DOSetFloat@{DOSetFloat}}
+\index{DOSetFloat@{DOSetFloat}!DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}}
+\doxysubsubsection{\texorpdfstring{DOSetFloat()}{DOSetFloat()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_af57aa063a22dab2d543331dd09fc3b71} 
+Tweener\+Core$<$ float, float, Float\+Options $>$ DG.\+Tweening.\+DOTween\+Module\+Audio.\+DOSet\+Float (\begin{DoxyParamCaption}\item[{this Audio\+Mixer}]{target}{, }\item[{string}]{float\+Name}{, }\item[{float}]{end\+Value}{, }\item[{float}]{duration}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Tweens an Audio\+Mixer\textquotesingle{}s exposed float to the given value. Also stores the Audio\+Mixer as the tween\textquotesingle{}s target so it can be used for filtered operations. Note that you need to manually expose a float in an Audio\+Mixer\+Group in order to be able to tween it from an Audio\+Mixer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em float\+Name} & Name given to the exposed float to set\\
+\hline
+{\em end\+Value} & The end value to reach\\
+\hline
+{\em duration} & The duration of the tween\\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a360d2659873c2708520a0cbf67cb0e9b}\index{DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}!DOSmoothRewind@{DOSmoothRewind}}
+\index{DOSmoothRewind@{DOSmoothRewind}!DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}}
+\doxysubsubsection{\texorpdfstring{DOSmoothRewind()}{DOSmoothRewind()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_a360d2659873c2708520a0cbf67cb0e9b} 
+int DG.\+Tweening.\+DOTween\+Module\+Audio.\+DOSmooth\+Rewind (\begin{DoxyParamCaption}\item[{this Audio\+Mixer}]{target}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Smoothly rewinds all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens rewinded. 
+
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_adee92d3de9199e2916542260581dbdcc}\index{DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}!DOTogglePause@{DOTogglePause}}
+\index{DOTogglePause@{DOTogglePause}!DG.Tweening.DOTweenModuleAudio@{DG.Tweening.DOTweenModuleAudio}}
+\doxysubsubsection{\texorpdfstring{DOTogglePause()}{DOTogglePause()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_audio_adee92d3de9199e2916542260581dbdcc} 
+int DG.\+Tweening.\+DOTween\+Module\+Audio.\+DOToggle\+Pause (\begin{DoxyParamCaption}\item[{this Audio\+Mixer}]{target}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Toggles the paused state (plays if it was paused, pauses if it was playing) of all tweens that have this target as a reference (meaning tweens that were started from this target, or that had this target added as an Id) and returns the total number of tweens involved. 
+
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+Assets/\+\+Plugins/\+\+Demigiant/\+\+DOTween/\+\+Modules/\+\doxymbox{\hyperlink{_d_o_tween_module_audio_8cs}{DOTween\+Module\+Audio.\+cs}}\end{DoxyCompactItemize}

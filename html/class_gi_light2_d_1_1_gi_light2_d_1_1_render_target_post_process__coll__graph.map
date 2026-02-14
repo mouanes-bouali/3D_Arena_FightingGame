@@ -1,0 +1,7 @@
+<map id="GiLight2D.GiLight2D.RenderTargetPostProcess" name="GiLight2D.GiLight2D.RenderTargetPostProcess">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,555,190,789"/>
+<area shape="rect" id="Node000002" href="$class_gi_light2_d_1_1_gi_light2_d_1_1_render_target_flip.html" title=" " alt="" coords="10,291,186,483"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,480,100,538,95,538,97,485"/>
+<area shape="rect" id="Node000003" href="$class_gi_light2_d_1_1_gi_light2_d_1_1_render_target.html" title=" " alt="" coords="10,5,186,197"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="98,195,100,274,95,273,98,200"/>
+</map>

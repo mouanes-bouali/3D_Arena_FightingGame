@@ -1,0 +1,201 @@
+\doxysection{DG.\+Tweening.\+DOTween\+Module\+Unity\+Version Class Reference}
+\hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version}{}\label{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version}\index{DG.Tweening.DOTweenModuleUnityVersion@{DG.Tweening.DOTweenModuleUnityVersion}}
+
+
+Shortcuts/\+functions that are not strictly related to specific Modules but are available only on some Unity versions.  
+
+
+
+
+Collaboration diagram for DG.\+Tweening.\+DOTween\+Module\+Unity\+Version:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=225pt]{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static Sequence \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_ad2076be3f23329210fc50835febe98e9}{DOGradient\+Color}} (this Material target, Gradient gradient, float duration)
+\begin{DoxyCompactList}\small\item\em Tweens a Material\textquotesingle{}s color using the given gradient (NOTE 1:\+ only uses the colors of the gradient, not the alphas -\/ NOTE 2:\+ creates a Sequence, not a Tweener). Also stores the image as the tween\textquotesingle{}s target so it can be used for filtered operations. \end{DoxyCompactList}\item 
+static Sequence \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_a37104f970d897d367ac4347577f6dc38}{DOGradient\+Color}} (this Material target, Gradient gradient, string property, float duration)
+\begin{DoxyCompactList}\small\item\em Tweens a Material\textquotesingle{}s named color property using the given gradient (NOTE 1:\+ only uses the colors of the gradient, not the alphas -\/ NOTE 2:\+ creates a Sequence, not a Tweener). Also stores the image as the tween\textquotesingle{}s target so it can be used for filtered operations. \end{DoxyCompactList}\item 
+static Custom\+Yield\+Instruction \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_a2628736cd961ebeaa8c4d8e1cae8effd}{Wait\+For\+Completion}} (this Tween t, bool return\+Custom\+Yield\+Instruction)
+\begin{DoxyCompactList}\small\item\em Returns a Custom\+Yield\+Instruction that waits until the tween is killed or complete. It can be used inside a coroutine as a yield. \end{DoxyCompactList}\item 
+static Custom\+Yield\+Instruction \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_a315adfbc4310d6df7820c5c164d41e22}{Wait\+For\+Rewind}} (this Tween t, bool return\+Custom\+Yield\+Instruction)
+\begin{DoxyCompactList}\small\item\em Returns a Custom\+Yield\+Instruction that waits until the tween is killed or rewinded. It can be used inside a coroutine as a yield. \end{DoxyCompactList}\item 
+static Custom\+Yield\+Instruction \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_a624b1ccb2526c17c0ee063d1441585db}{Wait\+For\+Kill}} (this Tween t, bool return\+Custom\+Yield\+Instruction)
+\begin{DoxyCompactList}\small\item\em Returns a Custom\+Yield\+Instruction that waits until the tween is killed. It can be used inside a coroutine as a yield. \end{DoxyCompactList}\item 
+static Custom\+Yield\+Instruction \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_aed7764f555039946a98e463eb2551ae0}{Wait\+For\+Elapsed\+Loops}} (this Tween t, int elapsed\+Loops, bool return\+Custom\+Yield\+Instruction)
+\begin{DoxyCompactList}\small\item\em Returns a Custom\+Yield\+Instruction that waits until the tween is killed or has gone through the given amount of loops. It can be used inside a coroutine as a yield. \end{DoxyCompactList}\item 
+static Custom\+Yield\+Instruction \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_aa53f3414b479e75ba60ccfb94aaf8db1}{Wait\+For\+Position}} (this Tween t, float position, bool return\+Custom\+Yield\+Instruction)
+\begin{DoxyCompactList}\small\item\em Returns a Custom\+Yield\+Instruction that waits until the tween is killed or has reached the given time position (loops included, delays excluded). It can be used inside a coroutine as a yield. \end{DoxyCompactList}\item 
+static Custom\+Yield\+Instruction \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_aa5689dc7fdbc316bfff8f636b1fdca43}{Wait\+For\+Start}} (this Tween t, bool return\+Custom\+Yield\+Instruction)
+\begin{DoxyCompactList}\small\item\em Returns a Custom\+Yield\+Instruction that waits until the tween is killed or started (meaning when the tween is set in a playing state the first time, after any eventual delay). It can be used inside a coroutine as a yield. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Shortcuts/\+functions that are not strictly related to specific Modules but are available only on some Unity versions. 
+
+\label{doc-func-members}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_ad2076be3f23329210fc50835febe98e9}\index{DG.Tweening.DOTweenModuleUnityVersion@{DG.Tweening.DOTweenModuleUnityVersion}!DOGradientColor@{DOGradientColor}}
+\index{DOGradientColor@{DOGradientColor}!DG.Tweening.DOTweenModuleUnityVersion@{DG.Tweening.DOTweenModuleUnityVersion}}
+\doxysubsubsection{\texorpdfstring{DOGradientColor()}{DOGradientColor()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_ad2076be3f23329210fc50835febe98e9} 
+Sequence DG.\+Tweening.\+DOTween\+Module\+Unity\+Version.\+DOGradient\+Color (\begin{DoxyParamCaption}\item[{this Material}]{target}{, }\item[{Gradient}]{gradient}{, }\item[{float}]{duration}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Tweens a Material\textquotesingle{}s color using the given gradient (NOTE 1:\+ only uses the colors of the gradient, not the alphas -\/ NOTE 2:\+ creates a Sequence, not a Tweener). Also stores the image as the tween\textquotesingle{}s target so it can be used for filtered operations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em gradient} & The gradient to use\\
+\hline
+{\em duration} & The duration of the tween\\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_a37104f970d897d367ac4347577f6dc38}\index{DG.Tweening.DOTweenModuleUnityVersion@{DG.Tweening.DOTweenModuleUnityVersion}!DOGradientColor@{DOGradientColor}}
+\index{DOGradientColor@{DOGradientColor}!DG.Tweening.DOTweenModuleUnityVersion@{DG.Tweening.DOTweenModuleUnityVersion}}
+\doxysubsubsection{\texorpdfstring{DOGradientColor()}{DOGradientColor()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_a37104f970d897d367ac4347577f6dc38} 
+Sequence DG.\+Tweening.\+DOTween\+Module\+Unity\+Version.\+DOGradient\+Color (\begin{DoxyParamCaption}\item[{this Material}]{target}{, }\item[{Gradient}]{gradient}{, }\item[{string}]{property}{, }\item[{float}]{duration}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Tweens a Material\textquotesingle{}s named color property using the given gradient (NOTE 1:\+ only uses the colors of the gradient, not the alphas -\/ NOTE 2:\+ creates a Sequence, not a Tweener). Also stores the image as the tween\textquotesingle{}s target so it can be used for filtered operations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em gradient} & The gradient to use\\
+\hline
+{\em property} & The name of the material property to tween (like \+\_\+\+Tint or \+\_\+\+Spec\+Color)\\
+\hline
+{\em duration} & The duration of the tween\\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_a2628736cd961ebeaa8c4d8e1cae8effd}\index{DG.Tweening.DOTweenModuleUnityVersion@{DG.Tweening.DOTweenModuleUnityVersion}!WaitForCompletion@{WaitForCompletion}}
+\index{WaitForCompletion@{WaitForCompletion}!DG.Tweening.DOTweenModuleUnityVersion@{DG.Tweening.DOTweenModuleUnityVersion}}
+\doxysubsubsection{\texorpdfstring{WaitForCompletion()}{WaitForCompletion()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_a2628736cd961ebeaa8c4d8e1cae8effd} 
+Custom\+Yield\+Instruction DG.\+Tweening.\+DOTween\+Module\+Unity\+Version.\+Wait\+For\+Completion (\begin{DoxyParamCaption}\item[{this Tween}]{t}{, }\item[{bool}]{return\+Custom\+Yield\+Instruction}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Returns a Custom\+Yield\+Instruction that waits until the tween is killed or complete. It can be used inside a coroutine as a yield. 
+
+Example usage:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{yield\ \textcolor{keywordflow}{return}\ myTween.WaitForCompletion(\textcolor{keyword}{true});}
+
+\end{DoxyCode}
+ \Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_aed7764f555039946a98e463eb2551ae0}\index{DG.Tweening.DOTweenModuleUnityVersion@{DG.Tweening.DOTweenModuleUnityVersion}!WaitForElapsedLoops@{WaitForElapsedLoops}}
+\index{WaitForElapsedLoops@{WaitForElapsedLoops}!DG.Tweening.DOTweenModuleUnityVersion@{DG.Tweening.DOTweenModuleUnityVersion}}
+\doxysubsubsection{\texorpdfstring{WaitForElapsedLoops()}{WaitForElapsedLoops()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_aed7764f555039946a98e463eb2551ae0} 
+Custom\+Yield\+Instruction DG.\+Tweening.\+DOTween\+Module\+Unity\+Version.\+Wait\+For\+Elapsed\+Loops (\begin{DoxyParamCaption}\item[{this Tween}]{t}{, }\item[{int}]{elapsed\+Loops}{, }\item[{bool}]{return\+Custom\+Yield\+Instruction}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Returns a Custom\+Yield\+Instruction that waits until the tween is killed or has gone through the given amount of loops. It can be used inside a coroutine as a yield. 
+
+Example usage:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{yield\ \textcolor{keywordflow}{return}\ myTween.WaitForElapsedLoops(2);}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyParams}{Parameters}
+{\em elapsed\+Loops} & Elapsed loops to wait for\\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_a624b1ccb2526c17c0ee063d1441585db}\index{DG.Tweening.DOTweenModuleUnityVersion@{DG.Tweening.DOTweenModuleUnityVersion}!WaitForKill@{WaitForKill}}
+\index{WaitForKill@{WaitForKill}!DG.Tweening.DOTweenModuleUnityVersion@{DG.Tweening.DOTweenModuleUnityVersion}}
+\doxysubsubsection{\texorpdfstring{WaitForKill()}{WaitForKill()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_a624b1ccb2526c17c0ee063d1441585db} 
+Custom\+Yield\+Instruction DG.\+Tweening.\+DOTween\+Module\+Unity\+Version.\+Wait\+For\+Kill (\begin{DoxyParamCaption}\item[{this Tween}]{t}{, }\item[{bool}]{return\+Custom\+Yield\+Instruction}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Returns a Custom\+Yield\+Instruction that waits until the tween is killed. It can be used inside a coroutine as a yield. 
+
+Example usage:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{yield\ \textcolor{keywordflow}{return}\ myTween.WaitForKill();}
+
+\end{DoxyCode}
+ \Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_aa53f3414b479e75ba60ccfb94aaf8db1}\index{DG.Tweening.DOTweenModuleUnityVersion@{DG.Tweening.DOTweenModuleUnityVersion}!WaitForPosition@{WaitForPosition}}
+\index{WaitForPosition@{WaitForPosition}!DG.Tweening.DOTweenModuleUnityVersion@{DG.Tweening.DOTweenModuleUnityVersion}}
+\doxysubsubsection{\texorpdfstring{WaitForPosition()}{WaitForPosition()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_aa53f3414b479e75ba60ccfb94aaf8db1} 
+Custom\+Yield\+Instruction DG.\+Tweening.\+DOTween\+Module\+Unity\+Version.\+Wait\+For\+Position (\begin{DoxyParamCaption}\item[{this Tween}]{t}{, }\item[{float}]{position}{, }\item[{bool}]{return\+Custom\+Yield\+Instruction}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Returns a Custom\+Yield\+Instruction that waits until the tween is killed or has reached the given time position (loops included, delays excluded). It can be used inside a coroutine as a yield. 
+
+Example usage:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{yield\ \textcolor{keywordflow}{return}\ myTween.WaitForPosition(2.5f);}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyParams}{Parameters}
+{\em position} & Position (loops included, delays excluded) to wait for\\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_a315adfbc4310d6df7820c5c164d41e22}\index{DG.Tweening.DOTweenModuleUnityVersion@{DG.Tweening.DOTweenModuleUnityVersion}!WaitForRewind@{WaitForRewind}}
+\index{WaitForRewind@{WaitForRewind}!DG.Tweening.DOTweenModuleUnityVersion@{DG.Tweening.DOTweenModuleUnityVersion}}
+\doxysubsubsection{\texorpdfstring{WaitForRewind()}{WaitForRewind()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_a315adfbc4310d6df7820c5c164d41e22} 
+Custom\+Yield\+Instruction DG.\+Tweening.\+DOTween\+Module\+Unity\+Version.\+Wait\+For\+Rewind (\begin{DoxyParamCaption}\item[{this Tween}]{t}{, }\item[{bool}]{return\+Custom\+Yield\+Instruction}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Returns a Custom\+Yield\+Instruction that waits until the tween is killed or rewinded. It can be used inside a coroutine as a yield. 
+
+Example usage:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{yield\ \textcolor{keywordflow}{return}\ myTween.WaitForRewind();}
+
+\end{DoxyCode}
+ \Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_aa5689dc7fdbc316bfff8f636b1fdca43}\index{DG.Tweening.DOTweenModuleUnityVersion@{DG.Tweening.DOTweenModuleUnityVersion}!WaitForStart@{WaitForStart}}
+\index{WaitForStart@{WaitForStart}!DG.Tweening.DOTweenModuleUnityVersion@{DG.Tweening.DOTweenModuleUnityVersion}}
+\doxysubsubsection{\texorpdfstring{WaitForStart()}{WaitForStart()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_unity_version_aa5689dc7fdbc316bfff8f636b1fdca43} 
+Custom\+Yield\+Instruction DG.\+Tweening.\+DOTween\+Module\+Unity\+Version.\+Wait\+For\+Start (\begin{DoxyParamCaption}\item[{this Tween}]{t}{, }\item[{bool}]{return\+Custom\+Yield\+Instruction}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Returns a Custom\+Yield\+Instruction that waits until the tween is killed or started (meaning when the tween is set in a playing state the first time, after any eventual delay). It can be used inside a coroutine as a yield. 
+
+Example usage:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{yield\ \textcolor{keywordflow}{return}\ myTween.WaitForStart();}
+
+\end{DoxyCode}
+ 
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+Assets/\+\+Plugins/\+\+Demigiant/\+\+DOTween/\+\+Modules/\+\doxymbox{\hyperlink{_d_o_tween_module_unity_version_8cs}{DOTween\+Module\+Unity\+Version.\+cs}}\end{DoxyCompactItemize}

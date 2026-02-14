@@ -1,0 +1,5 @@
+<map id="CombatScript" name="CombatScript">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,123,191,1003"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="48,5,149,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,87,101,123,96,123,98,92"/>
+</map>

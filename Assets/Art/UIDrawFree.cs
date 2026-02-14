@@ -149,6 +149,7 @@ public class MouseDirectionTracker : MonoBehaviour
         if (string.IsNullOrEmpty(finalDirection))
         {
             finalDirection = currentDirection;
+            Debug.Log("Direction Selected: " + finalDirection);
         }
     }
 

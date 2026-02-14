@@ -129,25 +129,93 @@ MonoBehaviour:
   active: 1
   shadows:
     m_OverrideState: 1
-    m_Value: {x: 0.8207169, y: 0.8024227, z: 1, w: -0.02337391}
+    m_Value: {x: 0.83295035, y: 0.785166, z: 1, w: 0.075438224}
   midtones:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 0.971531, z: 0.97530085, w: 0.17574}
+    m_Value: {x: 1, y: 0.971531, z: 0.97530085, w: 0.2203023}
   highlights:
-    m_OverrideState: 1
-    m_Value: {x: 1, y: 0.9650423, z: 0.69710577, w: 0.29923072}
+    m_OverrideState: 0
+    m_Value: {x: 0.92217445, y: 0.9335629, z: 1, w: -0.22894187}
   shadowsStart:
     m_OverrideState: 0
-    m_Value: 0
+    m_Value: 0.04
   shadowsEnd:
     m_OverrideState: 0
-    m_Value: 0.3
+    m_Value: 0.28
   highlightsStart:
     m_OverrideState: 0
-    m_Value: 0.55
+    m_Value: 0.36
   highlightsEnd:
     m_OverrideState: 0
+    m_Value: 0.94
+--- !u!114 &-6020117566669043899
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24f077503be6ae942a1e1245dbd53ea9, type: 3}
+  m_Name: Bloom
+  m_EditorClassIdentifier: 
+  active: 0
+  quality:
+    m_OverrideState: 1
+    m_Value: 0
+  threshold:
+    m_OverrideState: 1
+    m_Value: 0
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0.06
+  scatter:
+    m_OverrideState: 1
+    m_Value: 0
+  tint:
+    m_OverrideState: 1
+    m_Value: {r: 0.44595227, g: 0.82641506, b: 0.772361, a: 1}
+  dirtTexture:
+    m_OverrideState: 0
+    m_Value: {fileID: 0}
+  dirtIntensity:
+    m_OverrideState: 0
+    m_Value: 0
+  anamorphic:
+    m_OverrideState: 0
     m_Value: 1
+  m_Resolution:
+    m_OverrideState: 1
+    m_Value: 4
+  m_HighQualityPrefiltering:
+    m_OverrideState: 1
+    m_Value: 0
+  m_HighQualityFiltering:
+    m_OverrideState: 1
+    m_Value: 0
+--- !u!114 &-5557489724710419524
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0775cbb206825d541bf6c0297ee524ca, type: 3}
+  m_Name: SplitToning
+  m_EditorClassIdentifier: 
+  active: 0
+  shadows:
+    m_OverrideState: 1
+    m_Value: {r: 0.4867924, g: 0.4867924, b: 0.4867924, a: 1}
+  highlights:
+    m_OverrideState: 1
+    m_Value: {r: 0.6226415, g: 0.5318287, b: 0.50751156, a: 1}
+  balance:
+    m_OverrideState: 1
+    m_Value: -37.8
 --- !u!114 &-5414664412578454670
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -172,7 +240,7 @@ MonoBehaviour:
     m_Value: 1
   planetRadius:
     m_OverrideState: 1
-    m_Value: 6375.69
+    m_Value: 5476
   renderingSpace:
     m_OverrideState: 1
     m_Value: 0
@@ -232,16 +300,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da5ab44aadfb1804db5fd470983ac1b8, type: 3}
   m_Name: LiftGammaGain
   m_EditorClassIdentifier: 
-  active: 1
+  active: 0
   lift:
     m_OverrideState: 0
     m_Value: {x: 1, y: 1, z: 1, w: -0.008750171}
   gamma:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 0.90618116, z: 0.9024228, w: 0.025392687}
+    m_Value: {x: 1, y: 0.90618116, z: 0.9024228, w: -0.05407834}
   gain:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 1, z: 1, w: 0.66505504}
+    m_Value: {x: 1, y: 1, z: 1, w: -0.20302369}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -270,6 +338,9 @@ MonoBehaviour:
   - {fileID: 8358964446061577224}
   - {fileID: 8053889143808461581}
   - {fileID: 8486287525363212714}
+  - {fileID: 1449665171359718092}
+  - {fileID: -5557489724710419524}
+  - {fileID: -6020117566669043899}
 --- !u!114 &402218295161046509
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -401,6 +472,31 @@ MonoBehaviour:
   maxNits:
     m_OverrideState: 1
     m_Value: 647
+--- !u!114 &1449665171359718092
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 598e2d32e2c7b0c418e030c3236d663a, type: 3}
+  m_Name: ChromaticAberration
+  m_EditorClassIdentifier: 
+  active: 0
+  quality:
+    m_OverrideState: 0
+    m_Value: 1
+  spectralLut:
+    m_OverrideState: 0
+    m_Value: {fileID: 0}
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0.1
+  m_MaxSamples:
+    m_OverrideState: 0
+    m_Value: 6
 --- !u!114 &7391319092446245454
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -438,10 +534,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d08ce26990eb1a4a9177b860541e702, type: 3}
   m_Name: Exposure
   m_EditorClassIdentifier: 
-  active: 0
+  active: 1
   mode:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0
   meteringMode:
     m_OverrideState: 0
     m_Value: 2
@@ -449,11 +545,11 @@ MonoBehaviour:
     m_OverrideState: 0
     m_Value: 1
   fixedExposure:
-    m_OverrideState: 0
-    m_Value: 0
+    m_OverrideState: 1
+    m_Value: 12.801527
   compensation:
-    m_OverrideState: 0
-    m_Value: 0
+    m_OverrideState: 1
+    m_Value: 0.21
   limitMin:
     m_OverrideState: 0
     m_Value: -1
@@ -592,9 +688,9 @@ MonoBehaviour:
   active: 1
   rotation:
     m_OverrideState: 0
-    m_Value: 0
+    m_Value: 215
   skyIntensityMode:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: 1
   exposure:
     m_OverrideState: 0
@@ -604,13 +700,13 @@ MonoBehaviour:
     m_Value: 1
   upperHemisphereLuxValue:
     m_OverrideState: 1
-    m_Value: 0.96064156
+    m_Value: 0.96063066
   upperHemisphereLuxColor:
     m_OverrideState: 1
-    m_Value: {x: 0.03453777, y: 0.33717442, z: 0.5}
+    m_Value: {x: 0.03453673, y: 0.3371662, z: 0.5}
   desiredLuxValue:
     m_OverrideState: 1
-    m_Value: 7827
+    m_Value: 9238.99
   updateMode:
     m_OverrideState: 0
     m_Value: 0
@@ -625,7 +721,7 @@ MonoBehaviour:
     m_Value: {fileID: 8900000, guid: fca5a57d63136f6428a1d31d1ab2c777, type: 3}
   distortionMode:
     m_OverrideState: 0
-    m_Value: 0
+    m_Value: 1
   flowmap:
     m_OverrideState: 0
     m_Value: {fileID: 0}
@@ -650,7 +746,7 @@ MonoBehaviour:
     m_OverrideState: 0
     m_Value: -Infinity
   lockSun:
-    m_OverrideState: 0
+    m_OverrideState: 1
     m_Value: 0
   enableBackplate:
     m_OverrideState: 0
@@ -718,20 +814,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   active: 1
   postExposure:
-    m_OverrideState: 1
-    m_Value: -1.01
+    m_OverrideState: 0
+    m_Value: -1
   contrast:
     m_OverrideState: 1
-    m_Value: -30
+    m_Value: -7
   colorFilter:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: {r: 1, g: 1, b: 1, a: 1}
   hueShift:
     m_OverrideState: 0
     m_Value: 0
   saturation:
-    m_OverrideState: 1
-    m_Value: -5
+    m_OverrideState: 0
+    m_Value: -26
 --- !u!114 &8486287525363212714
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -747,16 +843,16 @@ MonoBehaviour:
   active: 1
   mode:
     m_OverrideState: 1
-    m_Value: 3
+    m_Value: 2
   useFullACES:
     m_OverrideState: 0
     m_Value: 0
   toeStrength:
     m_OverrideState: 1
-    m_Value: 0.018
+    m_Value: 0.22
   toeLength:
     m_OverrideState: 1
-    m_Value: 0.315
+    m_Value: 0.21
   shoulderStrength:
     m_OverrideState: 1
     m_Value: 1
@@ -765,10 +861,10 @@ MonoBehaviour:
     m_Value: 0.42
   shoulderAngle:
     m_OverrideState: 1
-    m_Value: 0.585
+    m_Value: 1
   gamma:
     m_OverrideState: 1
-    m_Value: 1.34
+    m_Value: 1.2
   lutTexture:
     m_OverrideState: 0
     m_Value: {fileID: 0}

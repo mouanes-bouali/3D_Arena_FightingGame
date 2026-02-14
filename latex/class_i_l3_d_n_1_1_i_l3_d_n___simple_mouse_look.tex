@@ -1,0 +1,183 @@
+\doxysection{IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look Class Reference}
+\hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look}{}\label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+
+
+Class provided by Standard Assets.  
+
+
+
+
+Collaboration diagram for IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=234pt]{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_aeeb20c72dc60eed761635081cbf9c14f}{Init}} (Transform character, Transform camera)
+\item 
+void \doxymbox{\hyperlink{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_ac66e7ce7c941372cfaea9d5ac8f33830}{Look\+Rotation}} (Transform character, Transform camera)
+\item 
+void \doxymbox{\hyperlink{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a251d525171fd91a10ed01dc380c4c643}{Set\+Cursor\+Lock}} (bool value)
+\item 
+void \doxymbox{\hyperlink{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a8d909d714529074c8b59f12ae616e2ee}{Update\+Cursor\+Lock}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+float \doxymbox{\hyperlink{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_ab5cb7f30097346020beec4c7da80e741}{XSensitivity}} = 2f
+\item 
+float \doxymbox{\hyperlink{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_ab4d1dcce52eaf01cc1524fc0c9d55745}{YSensitivity}} = 2f
+\item 
+bool \doxymbox{\hyperlink{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a3d86f4bd401552a848975a92c76d5827}{clamp\+Vertical\+Rotation}} = true
+\item 
+float \doxymbox{\hyperlink{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a4f1494bb47001b49937c9a70c6d08a98}{MinimumX}} = -\/90F
+\item 
+float \doxymbox{\hyperlink{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a602d9af1fcc1488abb3a07d95d52e9ad}{MaximumX}} = 90F
+\item 
+bool \doxymbox{\hyperlink{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a8a0f6a8916a089e95c3dbd38f23021d9}{smooth}}
+\item 
+float \doxymbox{\hyperlink{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_abf155762885dfca32736fe6af3ed8961}{smooth\+Time}} = 5f
+\item 
+bool \doxymbox{\hyperlink{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_aa173da410146bd3f3379be120ef72611}{lock\+Cursor}} = true
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a34b1430c17da4d035da1272f87f2f1cf}{Internal\+Lock\+Update}} ()
+\item 
+Quaternion \doxymbox{\hyperlink{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a6c4113cb42120075ceba3823d12f3a73}{Clamp\+Rotation\+Around\+XAxis}} (Quaternion q)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Quaternion \doxymbox{\hyperlink{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a8928acd223942c6956c00cb31699e0c5}{m\+\_\+\+Character\+Target\+Rot}}
+\item 
+Quaternion \doxymbox{\hyperlink{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_ab9f9e2ce1ec8d7ea0fd36dead263f308}{m\+\_\+\+Camera\+Target\+Rot}}
+\item 
+bool \doxymbox{\hyperlink{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a266428fd36ea2dab697d352bc1b5b0ba}{m\+\_\+cursor\+Is\+Locked}} = true
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class provided by Standard Assets. 
+
+\label{doc-func-members}
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a6c4113cb42120075ceba3823d12f3a73}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}!ClampRotationAroundXAxis@{ClampRotationAroundXAxis}}
+\index{ClampRotationAroundXAxis@{ClampRotationAroundXAxis}!IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+\doxysubsubsection{\texorpdfstring{ClampRotationAroundXAxis()}{ClampRotationAroundXAxis()}}
+{\footnotesize\ttfamily \label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a6c4113cb42120075ceba3823d12f3a73} 
+Quaternion IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+Clamp\+Rotation\+Around\+XAxis (\begin{DoxyParamCaption}\item[{Quaternion}]{q}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_aeeb20c72dc60eed761635081cbf9c14f}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}!Init@{Init}}
+\index{Init@{Init}!IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+\doxysubsubsection{\texorpdfstring{Init()}{Init()}}
+{\footnotesize\ttfamily \label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_aeeb20c72dc60eed761635081cbf9c14f} 
+void IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+Init (\begin{DoxyParamCaption}\item[{Transform}]{character}{, }\item[{Transform}]{camera}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a34b1430c17da4d035da1272f87f2f1cf}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}!InternalLockUpdate@{InternalLockUpdate}}
+\index{InternalLockUpdate@{InternalLockUpdate}!IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+\doxysubsubsection{\texorpdfstring{InternalLockUpdate()}{InternalLockUpdate()}}
+{\footnotesize\ttfamily \label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a34b1430c17da4d035da1272f87f2f1cf} 
+void IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+Internal\+Lock\+Update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_ac66e7ce7c941372cfaea9d5ac8f33830}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}!LookRotation@{LookRotation}}
+\index{LookRotation@{LookRotation}!IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+\doxysubsubsection{\texorpdfstring{LookRotation()}{LookRotation()}}
+{\footnotesize\ttfamily \label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_ac66e7ce7c941372cfaea9d5ac8f33830} 
+void IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+Look\+Rotation (\begin{DoxyParamCaption}\item[{Transform}]{character}{, }\item[{Transform}]{camera}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a251d525171fd91a10ed01dc380c4c643}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}!SetCursorLock@{SetCursorLock}}
+\index{SetCursorLock@{SetCursorLock}!IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+\doxysubsubsection{\texorpdfstring{SetCursorLock()}{SetCursorLock()}}
+{\footnotesize\ttfamily \label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a251d525171fd91a10ed01dc380c4c643} 
+void IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+Set\+Cursor\+Lock (\begin{DoxyParamCaption}\item[{bool}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a8d909d714529074c8b59f12ae616e2ee}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}!UpdateCursorLock@{UpdateCursorLock}}
+\index{UpdateCursorLock@{UpdateCursorLock}!IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+\doxysubsubsection{\texorpdfstring{UpdateCursorLock()}{UpdateCursorLock()}}
+{\footnotesize\ttfamily \label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a8d909d714529074c8b59f12ae616e2ee} 
+void IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+Update\+Cursor\+Lock (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a3d86f4bd401552a848975a92c76d5827}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}!clampVerticalRotation@{clampVerticalRotation}}
+\index{clampVerticalRotation@{clampVerticalRotation}!IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+\doxysubsubsection{\texorpdfstring{clampVerticalRotation}{clampVerticalRotation}}
+{\footnotesize\ttfamily \label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a3d86f4bd401552a848975a92c76d5827} 
+bool IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+clamp\+Vertical\+Rotation = true}
+
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_aa173da410146bd3f3379be120ef72611}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}!lockCursor@{lockCursor}}
+\index{lockCursor@{lockCursor}!IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+\doxysubsubsection{\texorpdfstring{lockCursor}{lockCursor}}
+{\footnotesize\ttfamily \label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_aa173da410146bd3f3379be120ef72611} 
+bool IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+lock\+Cursor = true}
+
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_ab9f9e2ce1ec8d7ea0fd36dead263f308}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}!m\_CameraTargetRot@{m\_CameraTargetRot}}
+\index{m\_CameraTargetRot@{m\_CameraTargetRot}!IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+\doxysubsubsection{\texorpdfstring{m\_CameraTargetRot}{m\_CameraTargetRot}}
+{\footnotesize\ttfamily \label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_ab9f9e2ce1ec8d7ea0fd36dead263f308} 
+Quaternion IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+m\+\_\+\+Camera\+Target\+Rot\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a8928acd223942c6956c00cb31699e0c5}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}!m\_CharacterTargetRot@{m\_CharacterTargetRot}}
+\index{m\_CharacterTargetRot@{m\_CharacterTargetRot}!IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+\doxysubsubsection{\texorpdfstring{m\_CharacterTargetRot}{m\_CharacterTargetRot}}
+{\footnotesize\ttfamily \label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a8928acd223942c6956c00cb31699e0c5} 
+Quaternion IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+m\+\_\+\+Character\+Target\+Rot\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a266428fd36ea2dab697d352bc1b5b0ba}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}!m\_cursorIsLocked@{m\_cursorIsLocked}}
+\index{m\_cursorIsLocked@{m\_cursorIsLocked}!IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+\doxysubsubsection{\texorpdfstring{m\_cursorIsLocked}{m\_cursorIsLocked}}
+{\footnotesize\ttfamily \label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a266428fd36ea2dab697d352bc1b5b0ba} 
+bool IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+m\+\_\+cursor\+Is\+Locked = true\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a602d9af1fcc1488abb3a07d95d52e9ad}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}!MaximumX@{MaximumX}}
+\index{MaximumX@{MaximumX}!IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+\doxysubsubsection{\texorpdfstring{MaximumX}{MaximumX}}
+{\footnotesize\ttfamily \label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a602d9af1fcc1488abb3a07d95d52e9ad} 
+float IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+MaximumX = 90F}
+
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a4f1494bb47001b49937c9a70c6d08a98}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}!MinimumX@{MinimumX}}
+\index{MinimumX@{MinimumX}!IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+\doxysubsubsection{\texorpdfstring{MinimumX}{MinimumX}}
+{\footnotesize\ttfamily \label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a4f1494bb47001b49937c9a70c6d08a98} 
+float IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+MinimumX = -\/90F}
+
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a8a0f6a8916a089e95c3dbd38f23021d9}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}!smooth@{smooth}}
+\index{smooth@{smooth}!IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+\doxysubsubsection{\texorpdfstring{smooth}{smooth}}
+{\footnotesize\ttfamily \label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_a8a0f6a8916a089e95c3dbd38f23021d9} 
+bool IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+smooth}
+
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_abf155762885dfca32736fe6af3ed8961}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}!smoothTime@{smoothTime}}
+\index{smoothTime@{smoothTime}!IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+\doxysubsubsection{\texorpdfstring{smoothTime}{smoothTime}}
+{\footnotesize\ttfamily \label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_abf155762885dfca32736fe6af3ed8961} 
+float IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+smooth\+Time = 5f}
+
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_ab5cb7f30097346020beec4c7da80e741}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}!XSensitivity@{XSensitivity}}
+\index{XSensitivity@{XSensitivity}!IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+\doxysubsubsection{\texorpdfstring{XSensitivity}{XSensitivity}}
+{\footnotesize\ttfamily \label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_ab5cb7f30097346020beec4c7da80e741} 
+float IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+XSensitivity = 2f}
+
+\Hypertarget{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_ab4d1dcce52eaf01cc1524fc0c9d55745}\index{IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}!YSensitivity@{YSensitivity}}
+\index{YSensitivity@{YSensitivity}!IL3DN.IL3DN\_SimpleMouseLook@{IL3DN.IL3DN\_SimpleMouseLook}}
+\doxysubsubsection{\texorpdfstring{YSensitivity}{YSensitivity}}
+{\footnotesize\ttfamily \label{class_i_l3_d_n_1_1_i_l3_d_n___simple_mouse_look_ab4d1dcce52eaf01cc1524fc0c9d55745} 
+float IL3\+DN.\+IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+YSensitivity = 2f}
+
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+Assets/\+\+IL3\+DN/\+\+Scripts/\+\doxymbox{\hyperlink{_i_l3_d_n___simple_mouse_look_8cs}{IL3\+DN\+\_\+\+Simple\+Mouse\+Look.\+cs}}\end{DoxyCompactItemize}

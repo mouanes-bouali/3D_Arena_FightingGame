@@ -150,7 +150,7 @@ public class enemieIA : MonoBehaviour
     }
     public void timeslow()
     {
-        Time.timeScale = 0.21f; // 30% of normal speed
+        Time.timeScale = 0.55f; // 30% of normal speed
         Time.fixedDeltaTime = 0.02f * Time.timeScale;
         cameracontroler.transform.rotation = Quaternion.identity;
         sloweffect.SetActive(true);

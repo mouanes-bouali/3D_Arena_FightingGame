@@ -1,0 +1,129 @@
+\doxysection{Player\+Combat Class Reference}
+\hypertarget{class_player_combat}{}\label{class_player_combat}\index{PlayerCombat@{PlayerCombat}}
+
+
+Inheritance diagram for Player\+Combat:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=226pt]{class_player_combat__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Player\+Combat:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{class_player_combat__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_player_combat_ab97aab96235e5c6d5c723c2a123c9941}{Set\+Target}} (\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}} target)
+\item 
+void \doxymbox{\hyperlink{class_player_combat_add449a4d613091049855f9314bdd82f0}{Attack}} ()
+\item 
+void \doxymbox{\hyperlink{class_player_combat_aebc69ac9314dbe929f75e1be9dbf5f9f}{Animation\+\_\+\+On\+Hit}} ()
+\item 
+void \doxymbox{\hyperlink{class_player_combat_a8a5ac54f72ddd95ede74ab0b2233a624}{Animation\+\_\+\+On\+Hit1}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Unity\+Event$<$ \doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}} $>$ \doxymbox{\hyperlink{class_player_combat_af11c5deebfdf8251c16f07ab01e9edf3}{On\+Hit}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_player_combat_a2534c8a1af7e46db556e217402f80bfb}{Awake}} ()
+\item 
+System.\+Collections.\+IEnumerator \doxymbox{\hyperlink{class_player_combat_a28ceae7907045844b49c47f6f7847f14}{Enable\+Movement\+After\+Delay}} (float delay)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Animator \doxymbox{\hyperlink{class_player_combat_a210e747b01518e615fdd7ea933b33bd8}{animator}}
+\item 
+\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}} \doxymbox{\hyperlink{class_player_combat_a1c057ebb98cb8c90e250c846a66ae6e9}{current\+Target}}
+\item 
+Coroutine \doxymbox{\hyperlink{class_player_combat_a488522f52bcc56a575852831dbfac14f}{movement\+Coroutine}}
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{class_player_combat_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_player_combat_aebc69ac9314dbe929f75e1be9dbf5f9f}\index{PlayerCombat@{PlayerCombat}!Animation\_OnHit@{Animation\_OnHit}}
+\index{Animation\_OnHit@{Animation\_OnHit}!PlayerCombat@{PlayerCombat}}
+\doxysubsubsection{\texorpdfstring{Animation\_OnHit()}{Animation\_OnHit()}}
+{\footnotesize\ttfamily \label{class_player_combat_aebc69ac9314dbe929f75e1be9dbf5f9f} 
+void Player\+Combat.\+Animation\+\_\+\+On\+Hit (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_player_combat_a8a5ac54f72ddd95ede74ab0b2233a624}\index{PlayerCombat@{PlayerCombat}!Animation\_OnHit1@{Animation\_OnHit1}}
+\index{Animation\_OnHit1@{Animation\_OnHit1}!PlayerCombat@{PlayerCombat}}
+\doxysubsubsection{\texorpdfstring{Animation\_OnHit1()}{Animation\_OnHit1()}}
+{\footnotesize\ttfamily \label{class_player_combat_a8a5ac54f72ddd95ede74ab0b2233a624} 
+void Player\+Combat.\+Animation\+\_\+\+On\+Hit1 (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_player_combat_add449a4d613091049855f9314bdd82f0}\index{PlayerCombat@{PlayerCombat}!Attack@{Attack}}
+\index{Attack@{Attack}!PlayerCombat@{PlayerCombat}}
+\doxysubsubsection{\texorpdfstring{Attack()}{Attack()}}
+{\footnotesize\ttfamily \label{class_player_combat_add449a4d613091049855f9314bdd82f0} 
+void Player\+Combat.\+Attack (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_player_combat_a2534c8a1af7e46db556e217402f80bfb}\index{PlayerCombat@{PlayerCombat}!Awake@{Awake}}
+\index{Awake@{Awake}!PlayerCombat@{PlayerCombat}}
+\doxysubsubsection{\texorpdfstring{Awake()}{Awake()}}
+{\footnotesize\ttfamily \label{class_player_combat_a2534c8a1af7e46db556e217402f80bfb} 
+void Player\+Combat.\+Awake (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_player_combat_a28ceae7907045844b49c47f6f7847f14}\index{PlayerCombat@{PlayerCombat}!EnableMovementAfterDelay@{EnableMovementAfterDelay}}
+\index{EnableMovementAfterDelay@{EnableMovementAfterDelay}!PlayerCombat@{PlayerCombat}}
+\doxysubsubsection{\texorpdfstring{EnableMovementAfterDelay()}{EnableMovementAfterDelay()}}
+{\footnotesize\ttfamily \label{class_player_combat_a28ceae7907045844b49c47f6f7847f14} 
+System.\+Collections.\+IEnumerator Player\+Combat.\+Enable\+Movement\+After\+Delay (\begin{DoxyParamCaption}\item[{float}]{delay}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_player_combat_ab97aab96235e5c6d5c723c2a123c9941}\index{PlayerCombat@{PlayerCombat}!SetTarget@{SetTarget}}
+\index{SetTarget@{SetTarget}!PlayerCombat@{PlayerCombat}}
+\doxysubsubsection{\texorpdfstring{SetTarget()}{SetTarget()}}
+{\footnotesize\ttfamily \label{class_player_combat_ab97aab96235e5c6d5c723c2a123c9941} 
+void Player\+Combat.\+Set\+Target (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}}}]{target}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{class_player_combat_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_player_combat_a210e747b01518e615fdd7ea933b33bd8}\index{PlayerCombat@{PlayerCombat}!animator@{animator}}
+\index{animator@{animator}!PlayerCombat@{PlayerCombat}}
+\doxysubsubsection{\texorpdfstring{animator}{animator}}
+{\footnotesize\ttfamily \label{class_player_combat_a210e747b01518e615fdd7ea933b33bd8} 
+Animator Player\+Combat.\+animator\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_player_combat_a1c057ebb98cb8c90e250c846a66ae6e9}\index{PlayerCombat@{PlayerCombat}!currentTarget@{currentTarget}}
+\index{currentTarget@{currentTarget}!PlayerCombat@{PlayerCombat}}
+\doxysubsubsection{\texorpdfstring{currentTarget}{currentTarget}}
+{\footnotesize\ttfamily \label{class_player_combat_a1c057ebb98cb8c90e250c846a66ae6e9} 
+\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}} Player\+Combat.\+current\+Target\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_player_combat_a488522f52bcc56a575852831dbfac14f}\index{PlayerCombat@{PlayerCombat}!movementCoroutine@{movementCoroutine}}
+\index{movementCoroutine@{movementCoroutine}!PlayerCombat@{PlayerCombat}}
+\doxysubsubsection{\texorpdfstring{movementCoroutine}{movementCoroutine}}
+{\footnotesize\ttfamily \label{class_player_combat_a488522f52bcc56a575852831dbfac14f} 
+Coroutine Player\+Combat.\+movement\+Coroutine\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_player_combat_af11c5deebfdf8251c16f07ab01e9edf3}\index{PlayerCombat@{PlayerCombat}!OnHit@{OnHit}}
+\index{OnHit@{OnHit}!PlayerCombat@{PlayerCombat}}
+\doxysubsubsection{\texorpdfstring{OnHit}{OnHit}}
+{\footnotesize\ttfamily \label{class_player_combat_af11c5deebfdf8251c16f07ab01e9edf3} 
+Unity\+Event$<$\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}}$>$ Player\+Combat.\+On\+Hit}
+
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+Assets/\+\doxymbox{\hyperlink{_player_combat_8cs}{Player\+Combat.\+cs}}\end{DoxyCompactItemize}

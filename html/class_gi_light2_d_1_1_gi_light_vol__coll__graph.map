@@ -1,0 +1,11 @@
+<map id="GiLight2D.GiLightVol" name="GiLight2D.GiLightVol">
+<area shape="rect" id="Node000001" title=" " alt="" coords="162,281,294,564"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,132,126,201"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,211,165,319,160,320,95,216"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="150,132,307,201"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="229,214,231,282,226,281,227,219"/>
+<area shape="rect" id="Node000004" href="$class_gi_light2_d_1_1_gi_light_vol_1_1_noise_texture_parameter.html" title=" " alt="" coords="330,124,500,209"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="387,207,306,320,302,317,383,211"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="308,5,522,75"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="416,87,418,125,412,123,414,92"/>
+</map>

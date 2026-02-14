@@ -1,0 +1,101 @@
+\doxysection{DG.\+Tweening.\+DOTween\+Module\+Sprite Class Reference}
+\hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_sprite}{}\label{class_d_g_1_1_tweening_1_1_d_o_tween_module_sprite}\index{DG.Tweening.DOTweenModuleSprite@{DG.Tweening.DOTweenModuleSprite}}
+
+
+Collaboration diagram for DG.\+Tweening.\+DOTween\+Module\+Sprite:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=225pt]{class_d_g_1_1_tweening_1_1_d_o_tween_module_sprite__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static Tweener\+Core$<$ Color, Color, Color\+Options $>$ \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_sprite_a655aa3dfd42a34faa3e3d94b8c65ae64}{DOColor}} (this Sprite\+Renderer target, Color end\+Value, float duration)
+\begin{DoxyCompactList}\small\item\em Tweens a Sprite\+Renderer\textquotesingle{}s color to the given value. Also stores the sprite\+Renderer as the tween\textquotesingle{}s target so it can be used for filtered operations. \end{DoxyCompactList}\item 
+static Tweener\+Core$<$ Color, Color, Color\+Options $>$ \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_sprite_a2959a1d63040cd2d7ae499a6102c7e35}{DOFade}} (this Sprite\+Renderer target, float end\+Value, float duration)
+\begin{DoxyCompactList}\small\item\em Tweens a Material\textquotesingle{}s alpha color to the given value. Also stores the sprite\+Renderer as the tween\textquotesingle{}s target so it can be used for filtered operations. \end{DoxyCompactList}\item 
+static Sequence \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_sprite_a56081f0c15a578ab68bd514b3dcef8b5}{DOGradient\+Color}} (this Sprite\+Renderer target, Gradient gradient, float duration)
+\begin{DoxyCompactList}\small\item\em Tweens a Sprite\+Renderer\textquotesingle{}s color using the given gradient (NOTE 1:\+ only uses the colors of the gradient, not the alphas -\/ NOTE 2:\+ creates a Sequence, not a Tweener). Also stores the image as the tween\textquotesingle{}s target so it can be used for filtered operations. \end{DoxyCompactList}\item 
+static Tweener \doxymbox{\hyperlink{class_d_g_1_1_tweening_1_1_d_o_tween_module_sprite_a09ab8b151dacb465edc5222135c98cef}{DOBlendable\+Color}} (this Sprite\+Renderer target, Color end\+Value, float duration)
+\begin{DoxyCompactList}\small\item\em Tweens a Sprite\+Renderer\textquotesingle{}s color to the given value, in a way that allows other DOBlendable\+Color tweens to work together on the same target, instead than fight each other as multiple DOColor would do. Also stores the Sprite\+Renderer as the tween\textquotesingle{}s target so it can be used for filtered operations. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_sprite_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_sprite_a09ab8b151dacb465edc5222135c98cef}\index{DG.Tweening.DOTweenModuleSprite@{DG.Tweening.DOTweenModuleSprite}!DOBlendableColor@{DOBlendableColor}}
+\index{DOBlendableColor@{DOBlendableColor}!DG.Tweening.DOTweenModuleSprite@{DG.Tweening.DOTweenModuleSprite}}
+\doxysubsubsection{\texorpdfstring{DOBlendableColor()}{DOBlendableColor()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_sprite_a09ab8b151dacb465edc5222135c98cef} 
+Tweener DG.\+Tweening.\+DOTween\+Module\+Sprite.\+DOBlendable\+Color (\begin{DoxyParamCaption}\item[{this Sprite\+Renderer}]{target}{, }\item[{Color}]{end\+Value}{, }\item[{float}]{duration}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Tweens a Sprite\+Renderer\textquotesingle{}s color to the given value, in a way that allows other DOBlendable\+Color tweens to work together on the same target, instead than fight each other as multiple DOColor would do. Also stores the Sprite\+Renderer as the tween\textquotesingle{}s target so it can be used for filtered operations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em end\+Value} & The value to tween to\\
+\hline
+{\em duration} & The duration of the tween\\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_sprite_a655aa3dfd42a34faa3e3d94b8c65ae64}\index{DG.Tweening.DOTweenModuleSprite@{DG.Tweening.DOTweenModuleSprite}!DOColor@{DOColor}}
+\index{DOColor@{DOColor}!DG.Tweening.DOTweenModuleSprite@{DG.Tweening.DOTweenModuleSprite}}
+\doxysubsubsection{\texorpdfstring{DOColor()}{DOColor()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_sprite_a655aa3dfd42a34faa3e3d94b8c65ae64} 
+Tweener\+Core$<$ Color, Color, Color\+Options $>$ DG.\+Tweening.\+DOTween\+Module\+Sprite.\+DOColor (\begin{DoxyParamCaption}\item[{this Sprite\+Renderer}]{target}{, }\item[{Color}]{end\+Value}{, }\item[{float}]{duration}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Tweens a Sprite\+Renderer\textquotesingle{}s color to the given value. Also stores the sprite\+Renderer as the tween\textquotesingle{}s target so it can be used for filtered operations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em end\+Value} & The end value to reach\\
+\hline
+{\em duration} & The duration of the tween\\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_sprite_a2959a1d63040cd2d7ae499a6102c7e35}\index{DG.Tweening.DOTweenModuleSprite@{DG.Tweening.DOTweenModuleSprite}!DOFade@{DOFade}}
+\index{DOFade@{DOFade}!DG.Tweening.DOTweenModuleSprite@{DG.Tweening.DOTweenModuleSprite}}
+\doxysubsubsection{\texorpdfstring{DOFade()}{DOFade()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_sprite_a2959a1d63040cd2d7ae499a6102c7e35} 
+Tweener\+Core$<$ Color, Color, Color\+Options $>$ DG.\+Tweening.\+DOTween\+Module\+Sprite.\+DOFade (\begin{DoxyParamCaption}\item[{this Sprite\+Renderer}]{target}{, }\item[{float}]{end\+Value}{, }\item[{float}]{duration}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Tweens a Material\textquotesingle{}s alpha color to the given value. Also stores the sprite\+Renderer as the tween\textquotesingle{}s target so it can be used for filtered operations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em end\+Value} & The end value to reach\\
+\hline
+{\em duration} & The duration of the tween\\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_d_g_1_1_tweening_1_1_d_o_tween_module_sprite_a56081f0c15a578ab68bd514b3dcef8b5}\index{DG.Tweening.DOTweenModuleSprite@{DG.Tweening.DOTweenModuleSprite}!DOGradientColor@{DOGradientColor}}
+\index{DOGradientColor@{DOGradientColor}!DG.Tweening.DOTweenModuleSprite@{DG.Tweening.DOTweenModuleSprite}}
+\doxysubsubsection{\texorpdfstring{DOGradientColor()}{DOGradientColor()}}
+{\footnotesize\ttfamily \label{class_d_g_1_1_tweening_1_1_d_o_tween_module_sprite_a56081f0c15a578ab68bd514b3dcef8b5} 
+Sequence DG.\+Tweening.\+DOTween\+Module\+Sprite.\+DOGradient\+Color (\begin{DoxyParamCaption}\item[{this Sprite\+Renderer}]{target}{, }\item[{Gradient}]{gradient}{, }\item[{float}]{duration}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Tweens a Sprite\+Renderer\textquotesingle{}s color using the given gradient (NOTE 1:\+ only uses the colors of the gradient, not the alphas -\/ NOTE 2:\+ creates a Sequence, not a Tweener). Also stores the image as the tween\textquotesingle{}s target so it can be used for filtered operations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em gradient} & The gradient to use\\
+\hline
+{\em duration} & The duration of the tween\\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+Assets/\+\+Plugins/\+\+Demigiant/\+\+DOTween/\+\+Modules/\+\doxymbox{\hyperlink{_d_o_tween_module_sprite_8cs}{DOTween\+Module\+Sprite.\+cs}}\end{DoxyCompactItemize}

@@ -1,0 +1,209 @@
+\doxysection{Mouse\+Direction\+Tracker Class Reference}
+\hypertarget{class_mouse_direction_tracker}{}\label{class_mouse_direction_tracker}\index{MouseDirectionTracker@{MouseDirectionTracker}}
+
+
+Inheritance diagram for Mouse\+Direction\+Tracker:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=207pt]{class_mouse_direction_tracker__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Mouse\+Direction\+Tracker:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=207pt]{class_mouse_direction_tracker__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_mouse_direction_tracker_a85bf878bcaf6c53070d56e37158ae878}{Start\+Direction\+Selection}} ()
+\item 
+string \doxymbox{\hyperlink{class_mouse_direction_tracker_ac3c61924418569bb076ec9f89c017427}{End\+Direction\+Selection}} ()
+\item 
+string \doxymbox{\hyperlink{class_mouse_direction_tracker_afe30c525f516f39e27589a842885d28a}{Get\+Result}} ()
+\item 
+void \doxymbox{\hyperlink{class_mouse_direction_tracker_a609ef966e493f23ca76eb16e1d6e700b}{Force\+Direction}} (string direction)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Image \doxymbox{\hyperlink{class_mouse_direction_tracker_a7d12b1d653207dd170224aaf44a0d1f0}{up\+Glow}}
+\item 
+Image \doxymbox{\hyperlink{class_mouse_direction_tracker_a9891e38364cdb885b292780c849bfa15}{down\+Glow}}
+\item 
+Image \doxymbox{\hyperlink{class_mouse_direction_tracker_ace2c0eb1d966f0f339ed02cf01590d01}{left\+Glow}}
+\item 
+Image \doxymbox{\hyperlink{class_mouse_direction_tracker_a3f21a844d0d3a1d824d4142c4f6deb4b}{right\+Glow}}
+\item 
+float \doxymbox{\hyperlink{class_mouse_direction_tracker_a810370a73ae017c1f96f3563e3a7a02b}{activation\+Distance}} = 50f
+\item 
+float \doxymbox{\hyperlink{class_mouse_direction_tracker_a0f28ab770ab39f6ac377995fb3a1144d}{dead\+Zone}} = 10f
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_mouse_direction_tracker_aeca41577a1e5473788060288b9fe285c}{Start}} ()
+\item 
+void \doxymbox{\hyperlink{class_mouse_direction_tracker_a48a2744c052d8cdd923fefab63ebbf58}{Update}} ()
+\item 
+void \doxymbox{\hyperlink{class_mouse_direction_tracker_a8bbfb47d6497d4e36f12bf29f82dabf9}{Update\+Current\+Direction}} (Vector2 delta)
+\item 
+void \doxymbox{\hyperlink{class_mouse_direction_tracker_aa128f28884f724114bc43404619b4a41}{Disable\+All\+Glows}} ()
+\item 
+void \doxymbox{\hyperlink{class_mouse_direction_tracker_a9d2d9e65bafd6150a3464d455cdd571b}{Stop\+Tracking}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Vector2 \doxymbox{\hyperlink{class_mouse_direction_tracker_a641b3f93ebad86f457b4d43ee25aec78}{start\+Mouse\+Pos}}
+\item 
+Vector2 \doxymbox{\hyperlink{class_mouse_direction_tracker_a06ce292265103538d280d870d504f5b5}{current\+Mouse\+Pos}}
+\item 
+bool \doxymbox{\hyperlink{class_mouse_direction_tracker_ab9e3347f0bbd1cb180e1af8fadd19ac2}{tracking}} = false
+\item 
+string \doxymbox{\hyperlink{class_mouse_direction_tracker_acb4390b76117e63bb20d40c4b3aebab4}{final\+Direction}} = "{}"{}
+\item 
+string \doxymbox{\hyperlink{class_mouse_direction_tracker_a010a108bc188cf713c90cac0cdb4a98c}{current\+Direction}} = "{}"{}
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{class_mouse_direction_tracker_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_mouse_direction_tracker_aa128f28884f724114bc43404619b4a41}\index{MouseDirectionTracker@{MouseDirectionTracker}!DisableAllGlows@{DisableAllGlows}}
+\index{DisableAllGlows@{DisableAllGlows}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{DisableAllGlows()}{DisableAllGlows()}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_aa128f28884f724114bc43404619b4a41} 
+void Mouse\+Direction\+Tracker.\+Disable\+All\+Glows (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_mouse_direction_tracker_ac3c61924418569bb076ec9f89c017427}\index{MouseDirectionTracker@{MouseDirectionTracker}!EndDirectionSelection@{EndDirectionSelection}}
+\index{EndDirectionSelection@{EndDirectionSelection}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{EndDirectionSelection()}{EndDirectionSelection()}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_ac3c61924418569bb076ec9f89c017427} 
+string Mouse\+Direction\+Tracker.\+End\+Direction\+Selection (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_mouse_direction_tracker_a609ef966e493f23ca76eb16e1d6e700b}\index{MouseDirectionTracker@{MouseDirectionTracker}!ForceDirection@{ForceDirection}}
+\index{ForceDirection@{ForceDirection}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{ForceDirection()}{ForceDirection()}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_a609ef966e493f23ca76eb16e1d6e700b} 
+void Mouse\+Direction\+Tracker.\+Force\+Direction (\begin{DoxyParamCaption}\item[{string}]{direction}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_mouse_direction_tracker_afe30c525f516f39e27589a842885d28a}\index{MouseDirectionTracker@{MouseDirectionTracker}!GetResult@{GetResult}}
+\index{GetResult@{GetResult}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{GetResult()}{GetResult()}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_afe30c525f516f39e27589a842885d28a} 
+string Mouse\+Direction\+Tracker.\+Get\+Result (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_mouse_direction_tracker_aeca41577a1e5473788060288b9fe285c}\index{MouseDirectionTracker@{MouseDirectionTracker}!Start@{Start}}
+\index{Start@{Start}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{Start()}{Start()}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_aeca41577a1e5473788060288b9fe285c} 
+void Mouse\+Direction\+Tracker.\+Start (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_mouse_direction_tracker_a85bf878bcaf6c53070d56e37158ae878}\index{MouseDirectionTracker@{MouseDirectionTracker}!StartDirectionSelection@{StartDirectionSelection}}
+\index{StartDirectionSelection@{StartDirectionSelection}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{StartDirectionSelection()}{StartDirectionSelection()}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_a85bf878bcaf6c53070d56e37158ae878} 
+void Mouse\+Direction\+Tracker.\+Start\+Direction\+Selection (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_mouse_direction_tracker_a9d2d9e65bafd6150a3464d455cdd571b}\index{MouseDirectionTracker@{MouseDirectionTracker}!StopTracking@{StopTracking}}
+\index{StopTracking@{StopTracking}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{StopTracking()}{StopTracking()}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_a9d2d9e65bafd6150a3464d455cdd571b} 
+void Mouse\+Direction\+Tracker.\+Stop\+Tracking (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_mouse_direction_tracker_a48a2744c052d8cdd923fefab63ebbf58}\index{MouseDirectionTracker@{MouseDirectionTracker}!Update@{Update}}
+\index{Update@{Update}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{Update()}{Update()}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_a48a2744c052d8cdd923fefab63ebbf58} 
+void Mouse\+Direction\+Tracker.\+Update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_mouse_direction_tracker_a8bbfb47d6497d4e36f12bf29f82dabf9}\index{MouseDirectionTracker@{MouseDirectionTracker}!UpdateCurrentDirection@{UpdateCurrentDirection}}
+\index{UpdateCurrentDirection@{UpdateCurrentDirection}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{UpdateCurrentDirection()}{UpdateCurrentDirection()}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_a8bbfb47d6497d4e36f12bf29f82dabf9} 
+void Mouse\+Direction\+Tracker.\+Update\+Current\+Direction (\begin{DoxyParamCaption}\item[{Vector2}]{delta}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{class_mouse_direction_tracker_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_mouse_direction_tracker_a810370a73ae017c1f96f3563e3a7a02b}\index{MouseDirectionTracker@{MouseDirectionTracker}!activationDistance@{activationDistance}}
+\index{activationDistance@{activationDistance}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{activationDistance}{activationDistance}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_a810370a73ae017c1f96f3563e3a7a02b} 
+float Mouse\+Direction\+Tracker.\+activation\+Distance = 50f}
+
+\Hypertarget{class_mouse_direction_tracker_a010a108bc188cf713c90cac0cdb4a98c}\index{MouseDirectionTracker@{MouseDirectionTracker}!currentDirection@{currentDirection}}
+\index{currentDirection@{currentDirection}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{currentDirection}{currentDirection}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_a010a108bc188cf713c90cac0cdb4a98c} 
+string Mouse\+Direction\+Tracker.\+current\+Direction = "{}"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_mouse_direction_tracker_a06ce292265103538d280d870d504f5b5}\index{MouseDirectionTracker@{MouseDirectionTracker}!currentMousePos@{currentMousePos}}
+\index{currentMousePos@{currentMousePos}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{currentMousePos}{currentMousePos}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_a06ce292265103538d280d870d504f5b5} 
+Vector2 Mouse\+Direction\+Tracker.\+current\+Mouse\+Pos\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_mouse_direction_tracker_a0f28ab770ab39f6ac377995fb3a1144d}\index{MouseDirectionTracker@{MouseDirectionTracker}!deadZone@{deadZone}}
+\index{deadZone@{deadZone}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{deadZone}{deadZone}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_a0f28ab770ab39f6ac377995fb3a1144d} 
+float Mouse\+Direction\+Tracker.\+dead\+Zone = 10f}
+
+\Hypertarget{class_mouse_direction_tracker_a9891e38364cdb885b292780c849bfa15}\index{MouseDirectionTracker@{MouseDirectionTracker}!downGlow@{downGlow}}
+\index{downGlow@{downGlow}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{downGlow}{downGlow}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_a9891e38364cdb885b292780c849bfa15} 
+Image Mouse\+Direction\+Tracker.\+down\+Glow}
+
+\Hypertarget{class_mouse_direction_tracker_acb4390b76117e63bb20d40c4b3aebab4}\index{MouseDirectionTracker@{MouseDirectionTracker}!finalDirection@{finalDirection}}
+\index{finalDirection@{finalDirection}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{finalDirection}{finalDirection}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_acb4390b76117e63bb20d40c4b3aebab4} 
+string Mouse\+Direction\+Tracker.\+final\+Direction = "{}"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_mouse_direction_tracker_ace2c0eb1d966f0f339ed02cf01590d01}\index{MouseDirectionTracker@{MouseDirectionTracker}!leftGlow@{leftGlow}}
+\index{leftGlow@{leftGlow}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{leftGlow}{leftGlow}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_ace2c0eb1d966f0f339ed02cf01590d01} 
+Image Mouse\+Direction\+Tracker.\+left\+Glow}
+
+\Hypertarget{class_mouse_direction_tracker_a3f21a844d0d3a1d824d4142c4f6deb4b}\index{MouseDirectionTracker@{MouseDirectionTracker}!rightGlow@{rightGlow}}
+\index{rightGlow@{rightGlow}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{rightGlow}{rightGlow}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_a3f21a844d0d3a1d824d4142c4f6deb4b} 
+Image Mouse\+Direction\+Tracker.\+right\+Glow}
+
+\Hypertarget{class_mouse_direction_tracker_a641b3f93ebad86f457b4d43ee25aec78}\index{MouseDirectionTracker@{MouseDirectionTracker}!startMousePos@{startMousePos}}
+\index{startMousePos@{startMousePos}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{startMousePos}{startMousePos}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_a641b3f93ebad86f457b4d43ee25aec78} 
+Vector2 Mouse\+Direction\+Tracker.\+start\+Mouse\+Pos\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_mouse_direction_tracker_ab9e3347f0bbd1cb180e1af8fadd19ac2}\index{MouseDirectionTracker@{MouseDirectionTracker}!tracking@{tracking}}
+\index{tracking@{tracking}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{tracking}{tracking}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_ab9e3347f0bbd1cb180e1af8fadd19ac2} 
+bool Mouse\+Direction\+Tracker.\+tracking = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_mouse_direction_tracker_a7d12b1d653207dd170224aaf44a0d1f0}\index{MouseDirectionTracker@{MouseDirectionTracker}!upGlow@{upGlow}}
+\index{upGlow@{upGlow}!MouseDirectionTracker@{MouseDirectionTracker}}
+\doxysubsubsection{\texorpdfstring{upGlow}{upGlow}}
+{\footnotesize\ttfamily \label{class_mouse_direction_tracker_a7d12b1d653207dd170224aaf44a0d1f0} 
+Image Mouse\+Direction\+Tracker.\+up\+Glow}
+
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+Assets/\+\+Art/\+\doxymbox{\hyperlink{_u_i_draw_free_8cs}{UIDraw\+Free.\+cs}}\end{DoxyCompactItemize}

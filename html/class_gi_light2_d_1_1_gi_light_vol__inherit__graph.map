@@ -1,0 +1,7 @@
+<map id="GiLight2D.GiLightVol" name="GiLight2D.GiLightVol">
+<area shape="rect" id="Node000001" title=" " alt="" coords="81,123,213,427"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,126,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="82,86,97,123,92,123,82,92"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="150,5,307,75"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="213,87,202,124,197,122,210,91"/>
+</map>

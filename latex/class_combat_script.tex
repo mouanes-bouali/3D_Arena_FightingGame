@@ -1,0 +1,473 @@
+\doxysection{Combat\+Script Class Reference}
+\hypertarget{class_combat_script}{}\label{class_combat_script}\index{CombatScript@{CombatScript}}
+
+
+Inheritance diagram for Combat\+Script:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{class_combat_script__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Combat\+Script:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{class_combat_script__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_combat_script_a57d6b1d161bff9c024e4c4a0fe6c67d4}{Attack}} (\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}} target, float distance)
+\item 
+Vector3 \doxymbox{\hyperlink{class_combat_script_aea06b8c844ca217f26cf4a46e6f8d9c2}{Target\+Offset}} (Transform target)
+\item 
+void \doxymbox{\hyperlink{class_combat_script_a8ad74a12fb81135f0b56a59e32d37612}{Play\+Slash}} ()
+\item 
+void \doxymbox{\hyperlink{class_combat_script_aa52ce257041523662eae0e74bf081dbe}{slash\+Effect\+Play1}} ()
+\item 
+void \doxymbox{\hyperlink{class_combat_script_a92cc304640454e33a723b8578b2ce7b7}{slash\+Effect\+Play2}} ()
+\item 
+void \doxymbox{\hyperlink{class_combat_script_a195b5e5bcd09d7d24893566eaed19a6d}{slash\+Effect\+Play3}} ()
+\item 
+void \doxymbox{\hyperlink{class_combat_script_a14878a6009e5cf89e079c0e0304f14a0}{Damage\+Event}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+float \doxymbox{\hyperlink{class_combat_script_ac12bf20b5b2c67c4a3da5bc166417389}{attack\+Cooldown}}
+\item 
+bool \doxymbox{\hyperlink{class_combat_script_a8b6d4383ebda1a36aa6a11acf2739c7e}{is\+Attacking\+Enemy}} = false
+\item 
+bool \doxymbox{\hyperlink{class_combat_script_a6413321ff0f1474cf539956881344331}{is\+Countering}} = false
+\item 
+\doxymbox{\hyperlink{class_sword_color_controller}{Sword\+Color\+Controller}} \doxymbox{\hyperlink{class_combat_script_a6c3699d05c6f6326d40ce5e0a36b13d8}{sword}}
+\item 
+float \doxymbox{\hyperlink{class_combat_script_a58344ccc86443fb970c95b6ef7dae0e5}{movement\+Duration}}
+\item 
+Unity\+Event$<$ \doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}} $>$ \doxymbox{\hyperlink{class_combat_script_a7decd677b81a2d8bfd1fc0c56fd1ebff}{On\+Trajectory}}
+\item 
+Unity\+Event$<$ \doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}} $>$ \doxymbox{\hyperlink{class_combat_script_acd827146b756ea565c40bd4f26ae6087}{On\+Hit}}
+\item 
+Unity\+Event$<$ \doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}} $>$ \doxymbox{\hyperlink{class_combat_script_a71bde4d83ffb208354edf05a142870cb}{On\+Counter\+Attack}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_combat_script_aae3dd95071b9abb4567c83204541b86a}{Start}} ()
+\item 
+void \doxymbox{\hyperlink{class_combat_script_a829743e9a3e58063a394167764d9603a}{Update}} ()
+\item 
+void \doxymbox{\hyperlink{class_combat_script_a7b80fe44d191086ec5fdaec877f76d69}{Attack\+Check}} ()
+\item 
+void \doxymbox{\hyperlink{class_combat_script_a0470b432b0eb21bc76d5d53c7f77ab9b}{Attack\+Type}} (string attack\+Trigger, float cooldown, \doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}} target, float \doxymbox{\hyperlink{class_combat_script_a58344ccc86443fb970c95b6ef7dae0e5}{movement\+Duration}})
+\item 
+IEnumerator \doxymbox{\hyperlink{class_combat_script_ad9a9ae83ca2396878ef62827ab55acc8}{Attack\+Coroutine}} (string attack\+Trigger, float duration, \doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}} target, float \doxymbox{\hyperlink{class_combat_script_a58344ccc86443fb970c95b6ef7dae0e5}{movement\+Duration}})
+\item 
+void \doxymbox{\hyperlink{class_combat_script_a30865bf80e258b1535222e5e16b8524f}{Reset\+Combo}} ()
+\item 
+void \doxymbox{\hyperlink{class_combat_script_aa2038d0479105fae2c7489c1bce1ef6e}{Move\+Torwards\+Target}} (\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}} target, float duration)
+\item 
+void \doxymbox{\hyperlink{class_combat_script_a192d397fa0f8a17a722af8e208efc4ec}{Counter\+Check}} ()
+\item 
+float \doxymbox{\hyperlink{class_combat_script_ab19d7e421fe3567f60edb20627678d59}{Target\+Distance}} (\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}} target)
+\item 
+\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}} \doxymbox{\hyperlink{class_combat_script_a7ea5465f575e3f9bb7f18873ccfb2f94}{Closest\+Counter\+Enemy}} ()
+\item 
+void \doxymbox{\hyperlink{class_combat_script_a00ede0e4f8a55515ce4d3f92b3266ff7}{Lerp\+Character\+Acceleration}} ()
+\item 
+bool \doxymbox{\hyperlink{class_combat_script_a2e0e30ea83b419909fc18479851cc9d7}{is\+Last\+Hit}} ()
+\item 
+void \doxymbox{\hyperlink{class_combat_script_a79dc16cfe5f2566f4c79bf2899ba13b5}{On\+Counter}} ()
+\item 
+void \doxymbox{\hyperlink{class_combat_script_a97bb77bb5ecd8b4985b0bf8ba733d31f}{On\+Attack}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_enemy_manager}{Enemy\+Manager}} \doxymbox{\hyperlink{class_combat_script_ae6414298b7bdc3b3e3612dd017060b08}{enemy\+Manager}}
+\item 
+\doxymbox{\hyperlink{class_enemy_detection}{Enemy\+Detection}} \doxymbox{\hyperlink{class_combat_script_a14bb0dc01191dfa24847ec4741e4ee3d}{enemy\+Detection}}
+\item 
+\doxymbox{\hyperlink{class_movement_input}{Movement\+Input}} \doxymbox{\hyperlink{class_combat_script_a602f050d9691a782e3ec1552aa8890fb}{movement\+Input}}
+\item 
+Animator \doxymbox{\hyperlink{class_combat_script_ae4b0a75805a0540e4b1cb2e21c216420}{animator}}
+\item 
+Cinemachine\+Impulse\+Source \doxymbox{\hyperlink{class_combat_script_a38601079d4fcfd820d9c34938138c54d}{impulse\+Source}}
+\item 
+\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}} \doxymbox{\hyperlink{class_combat_script_adc5aabde44e8d7a5b09a45b510672d8d}{locked\+Target}}
+\item 
+Particle\+System \doxymbox{\hyperlink{class_combat_script_aa54528e3f232ed5c7655c46e3a6591cb}{sword\+Particle}}
+\item 
+Particle\+System \doxymbox{\hyperlink{class_combat_script_ae62803d8a709402d17044cfbb4d9409f}{sword\+Particle1}}
+\item 
+Particle\+System \doxymbox{\hyperlink{class_combat_script_a02ea60b4e4eb1a4fffc130b1757989e8}{sword\+Particle2}}
+\item 
+Particle\+System \doxymbox{\hyperlink{class_combat_script_ab97858e302c9f5af4dad2bc7ba647230}{sword\+Particle3}}
+\item 
+int \doxymbox{\hyperlink{class_combat_script_aebcf7f412be0e69676ab577ad489791e}{combo\+Index}} = 0
+\item 
+float \doxymbox{\hyperlink{class_combat_script_a15bda298794d3540f8e38ac498d4a145}{combo\+Timer}} = 0f
+\item 
+float \doxymbox{\hyperlink{class_combat_script_a6bf15e75af466ed1635ac14b3bf94ce4}{combo\+Reset\+Time}} = 1f
+\item 
+string\+[$\,$]\+ \doxymbox{\hyperlink{class_combat_script_a6270365b4a8be7d902fa37c35cb0af71}{long\+Attacks}} = \{ "{}Attack\+L1"{}\}
+\item 
+int \doxymbox{\hyperlink{class_combat_script_a9cb5f36faa01b3087725ba4f7d2daf9d}{attack}} = 1
+\item 
+int \doxymbox{\hyperlink{class_combat_script_a6e06122a42bf5ed141c0c1f28892a576}{current\+Combo}} = 0
+\item 
+int \doxymbox{\hyperlink{class_combat_script_ae3a2905b1895169f79b5e0202ade3414}{current\+Step}} = 0
+\item 
+Coroutine \doxymbox{\hyperlink{class_combat_script_a77b220da1a40d0f7eb57abce3485481c}{counter\+Coroutine}}
+\item 
+Coroutine \doxymbox{\hyperlink{class_combat_script_a8649f2eaf34ed1d2ee5dbda3fb5ab547}{attack\+Coroutine}}
+\item 
+Coroutine \doxymbox{\hyperlink{class_combat_script_a62db7addb26f12709a771070bc1be9fb}{damage\+Coroutine}}
+\item 
+int \doxymbox{\hyperlink{class_combat_script_afbd54b8fade7e390f14a3ee7a39eb4d6}{animation\+Count}} = 0
+\item 
+int \doxymbox{\hyperlink{class_combat_script_a267f7f751e0cd19e7935d5f01c373b51}{animation\+Count1}} = 0
+\item 
+float \doxymbox{\hyperlink{class_combat_script_aadbbdd56ee8674a7659a1ab92272e5dd}{last\+Attack\+Time}} = 0f
+\item 
+float \doxymbox{\hyperlink{class_combat_script_a703197102e0683f2ea4574d8f9afc44b}{combo\+Reset\+Delay}} = 1.\+5f
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{class_combat_script_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_combat_script_a57d6b1d161bff9c024e4c4a0fe6c67d4}\index{CombatScript@{CombatScript}!Attack@{Attack}}
+\index{Attack@{Attack}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{Attack()}{Attack()}}
+{\footnotesize\ttfamily \label{class_combat_script_a57d6b1d161bff9c024e4c4a0fe6c67d4} 
+void Combat\+Script.\+Attack (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}}}]{target}{, }\item[{float}]{distance}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_combat_script_a7b80fe44d191086ec5fdaec877f76d69}\index{CombatScript@{CombatScript}!AttackCheck@{AttackCheck}}
+\index{AttackCheck@{AttackCheck}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{AttackCheck()}{AttackCheck()}}
+{\footnotesize\ttfamily \label{class_combat_script_a7b80fe44d191086ec5fdaec877f76d69} 
+void Combat\+Script.\+Attack\+Check (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_ad9a9ae83ca2396878ef62827ab55acc8}\index{CombatScript@{CombatScript}!AttackCoroutine@{AttackCoroutine}}
+\index{AttackCoroutine@{AttackCoroutine}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{AttackCoroutine()}{AttackCoroutine()}}
+{\footnotesize\ttfamily \label{class_combat_script_ad9a9ae83ca2396878ef62827ab55acc8} 
+IEnumerator Combat\+Script.\+Attack\+Coroutine (\begin{DoxyParamCaption}\item[{string}]{attack\+Trigger}{, }\item[{float}]{duration}{, }\item[{\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}}}]{target}{, }\item[{float}]{movement\+Duration}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a0470b432b0eb21bc76d5d53c7f77ab9b}\index{CombatScript@{CombatScript}!AttackType@{AttackType}}
+\index{AttackType@{AttackType}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{AttackType()}{AttackType()}}
+{\footnotesize\ttfamily \label{class_combat_script_a0470b432b0eb21bc76d5d53c7f77ab9b} 
+void Combat\+Script.\+Attack\+Type (\begin{DoxyParamCaption}\item[{string}]{attack\+Trigger}{, }\item[{float}]{cooldown}{, }\item[{\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}}}]{target}{, }\item[{float}]{movement\+Duration}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a7ea5465f575e3f9bb7f18873ccfb2f94}\index{CombatScript@{CombatScript}!ClosestCounterEnemy@{ClosestCounterEnemy}}
+\index{ClosestCounterEnemy@{ClosestCounterEnemy}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{ClosestCounterEnemy()}{ClosestCounterEnemy()}}
+{\footnotesize\ttfamily \label{class_combat_script_a7ea5465f575e3f9bb7f18873ccfb2f94} 
+\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}} Combat\+Script.\+Closest\+Counter\+Enemy (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a192d397fa0f8a17a722af8e208efc4ec}\index{CombatScript@{CombatScript}!CounterCheck@{CounterCheck}}
+\index{CounterCheck@{CounterCheck}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{CounterCheck()}{CounterCheck()}}
+{\footnotesize\ttfamily \label{class_combat_script_a192d397fa0f8a17a722af8e208efc4ec} 
+void Combat\+Script.\+Counter\+Check (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a14878a6009e5cf89e079c0e0304f14a0}\index{CombatScript@{CombatScript}!DamageEvent@{DamageEvent}}
+\index{DamageEvent@{DamageEvent}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{DamageEvent()}{DamageEvent()}}
+{\footnotesize\ttfamily \label{class_combat_script_a14878a6009e5cf89e079c0e0304f14a0} 
+void Combat\+Script.\+Damage\+Event (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_combat_script_a2e0e30ea83b419909fc18479851cc9d7}\index{CombatScript@{CombatScript}!isLastHit@{isLastHit}}
+\index{isLastHit@{isLastHit}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{isLastHit()}{isLastHit()}}
+{\footnotesize\ttfamily \label{class_combat_script_a2e0e30ea83b419909fc18479851cc9d7} 
+bool Combat\+Script.\+is\+Last\+Hit (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a00ede0e4f8a55515ce4d3f92b3266ff7}\index{CombatScript@{CombatScript}!LerpCharacterAcceleration@{LerpCharacterAcceleration}}
+\index{LerpCharacterAcceleration@{LerpCharacterAcceleration}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{LerpCharacterAcceleration()}{LerpCharacterAcceleration()}}
+{\footnotesize\ttfamily \label{class_combat_script_a00ede0e4f8a55515ce4d3f92b3266ff7} 
+void Combat\+Script.\+Lerp\+Character\+Acceleration (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_aa2038d0479105fae2c7489c1bce1ef6e}\index{CombatScript@{CombatScript}!MoveTorwardsTarget@{MoveTorwardsTarget}}
+\index{MoveTorwardsTarget@{MoveTorwardsTarget}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{MoveTorwardsTarget()}{MoveTorwardsTarget()}}
+{\footnotesize\ttfamily \label{class_combat_script_aa2038d0479105fae2c7489c1bce1ef6e} 
+void Combat\+Script.\+Move\+Torwards\+Target (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}}}]{target}{, }\item[{float}]{duration}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a97bb77bb5ecd8b4985b0bf8ba733d31f}\index{CombatScript@{CombatScript}!OnAttack@{OnAttack}}
+\index{OnAttack@{OnAttack}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{OnAttack()}{OnAttack()}}
+{\footnotesize\ttfamily \label{class_combat_script_a97bb77bb5ecd8b4985b0bf8ba733d31f} 
+void Combat\+Script.\+On\+Attack (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a79dc16cfe5f2566f4c79bf2899ba13b5}\index{CombatScript@{CombatScript}!OnCounter@{OnCounter}}
+\index{OnCounter@{OnCounter}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{OnCounter()}{OnCounter()}}
+{\footnotesize\ttfamily \label{class_combat_script_a79dc16cfe5f2566f4c79bf2899ba13b5} 
+void Combat\+Script.\+On\+Counter (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a8ad74a12fb81135f0b56a59e32d37612}\index{CombatScript@{CombatScript}!PlaySlash@{PlaySlash}}
+\index{PlaySlash@{PlaySlash}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{PlaySlash()}{PlaySlash()}}
+{\footnotesize\ttfamily \label{class_combat_script_a8ad74a12fb81135f0b56a59e32d37612} 
+void Combat\+Script.\+Play\+Slash (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_combat_script_a30865bf80e258b1535222e5e16b8524f}\index{CombatScript@{CombatScript}!ResetCombo@{ResetCombo}}
+\index{ResetCombo@{ResetCombo}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{ResetCombo()}{ResetCombo()}}
+{\footnotesize\ttfamily \label{class_combat_script_a30865bf80e258b1535222e5e16b8524f} 
+void Combat\+Script.\+Reset\+Combo (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_aa52ce257041523662eae0e74bf081dbe}\index{CombatScript@{CombatScript}!slashEffectPlay1@{slashEffectPlay1}}
+\index{slashEffectPlay1@{slashEffectPlay1}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{slashEffectPlay1()}{slashEffectPlay1()}}
+{\footnotesize\ttfamily \label{class_combat_script_aa52ce257041523662eae0e74bf081dbe} 
+void Combat\+Script.\+slash\+Effect\+Play1 (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_combat_script_a92cc304640454e33a723b8578b2ce7b7}\index{CombatScript@{CombatScript}!slashEffectPlay2@{slashEffectPlay2}}
+\index{slashEffectPlay2@{slashEffectPlay2}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{slashEffectPlay2()}{slashEffectPlay2()}}
+{\footnotesize\ttfamily \label{class_combat_script_a92cc304640454e33a723b8578b2ce7b7} 
+void Combat\+Script.\+slash\+Effect\+Play2 (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_combat_script_a195b5e5bcd09d7d24893566eaed19a6d}\index{CombatScript@{CombatScript}!slashEffectPlay3@{slashEffectPlay3}}
+\index{slashEffectPlay3@{slashEffectPlay3}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{slashEffectPlay3()}{slashEffectPlay3()}}
+{\footnotesize\ttfamily \label{class_combat_script_a195b5e5bcd09d7d24893566eaed19a6d} 
+void Combat\+Script.\+slash\+Effect\+Play3 (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_combat_script_aae3dd95071b9abb4567c83204541b86a}\index{CombatScript@{CombatScript}!Start@{Start}}
+\index{Start@{Start}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{Start()}{Start()}}
+{\footnotesize\ttfamily \label{class_combat_script_aae3dd95071b9abb4567c83204541b86a} 
+void Combat\+Script.\+Start (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_ab19d7e421fe3567f60edb20627678d59}\index{CombatScript@{CombatScript}!TargetDistance@{TargetDistance}}
+\index{TargetDistance@{TargetDistance}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{TargetDistance()}{TargetDistance()}}
+{\footnotesize\ttfamily \label{class_combat_script_ab19d7e421fe3567f60edb20627678d59} 
+float Combat\+Script.\+Target\+Distance (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}}}]{target}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_aea06b8c844ca217f26cf4a46e6f8d9c2}\index{CombatScript@{CombatScript}!TargetOffset@{TargetOffset}}
+\index{TargetOffset@{TargetOffset}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{TargetOffset()}{TargetOffset()}}
+{\footnotesize\ttfamily \label{class_combat_script_aea06b8c844ca217f26cf4a46e6f8d9c2} 
+Vector3 Combat\+Script.\+Target\+Offset (\begin{DoxyParamCaption}\item[{Transform}]{target}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_combat_script_a829743e9a3e58063a394167764d9603a}\index{CombatScript@{CombatScript}!Update@{Update}}
+\index{Update@{Update}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{Update()}{Update()}}
+{\footnotesize\ttfamily \label{class_combat_script_a829743e9a3e58063a394167764d9603a} 
+void Combat\+Script.\+Update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{class_combat_script_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_combat_script_afbd54b8fade7e390f14a3ee7a39eb4d6}\index{CombatScript@{CombatScript}!animationCount@{animationCount}}
+\index{animationCount@{animationCount}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{animationCount}{animationCount}}
+{\footnotesize\ttfamily \label{class_combat_script_afbd54b8fade7e390f14a3ee7a39eb4d6} 
+int Combat\+Script.\+animation\+Count = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a267f7f751e0cd19e7935d5f01c373b51}\index{CombatScript@{CombatScript}!animationCount1@{animationCount1}}
+\index{animationCount1@{animationCount1}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{animationCount1}{animationCount1}}
+{\footnotesize\ttfamily \label{class_combat_script_a267f7f751e0cd19e7935d5f01c373b51} 
+int Combat\+Script.\+animation\+Count1 = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_ae4b0a75805a0540e4b1cb2e21c216420}\index{CombatScript@{CombatScript}!animator@{animator}}
+\index{animator@{animator}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{animator}{animator}}
+{\footnotesize\ttfamily \label{class_combat_script_ae4b0a75805a0540e4b1cb2e21c216420} 
+Animator Combat\+Script.\+animator\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a9cb5f36faa01b3087725ba4f7d2daf9d}\index{CombatScript@{CombatScript}!attack@{attack}}
+\index{attack@{attack}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{attack}{attack}}
+{\footnotesize\ttfamily \label{class_combat_script_a9cb5f36faa01b3087725ba4f7d2daf9d} 
+int Combat\+Script.\+attack = 1\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_ac12bf20b5b2c67c4a3da5bc166417389}\index{CombatScript@{CombatScript}!attackCooldown@{attackCooldown}}
+\index{attackCooldown@{attackCooldown}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{attackCooldown}{attackCooldown}}
+{\footnotesize\ttfamily \label{class_combat_script_ac12bf20b5b2c67c4a3da5bc166417389} 
+float Combat\+Script.\+attack\+Cooldown}
+
+\Hypertarget{class_combat_script_a8649f2eaf34ed1d2ee5dbda3fb5ab547}\index{CombatScript@{CombatScript}!attackCoroutine@{attackCoroutine}}
+\index{attackCoroutine@{attackCoroutine}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{attackCoroutine}{attackCoroutine}}
+{\footnotesize\ttfamily \label{class_combat_script_a8649f2eaf34ed1d2ee5dbda3fb5ab547} 
+Coroutine Combat\+Script.\+attack\+Coroutine\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_aebcf7f412be0e69676ab577ad489791e}\index{CombatScript@{CombatScript}!comboIndex@{comboIndex}}
+\index{comboIndex@{comboIndex}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{comboIndex}{comboIndex}}
+{\footnotesize\ttfamily \label{class_combat_script_aebcf7f412be0e69676ab577ad489791e} 
+int Combat\+Script.\+combo\+Index = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a703197102e0683f2ea4574d8f9afc44b}\index{CombatScript@{CombatScript}!comboResetDelay@{comboResetDelay}}
+\index{comboResetDelay@{comboResetDelay}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{comboResetDelay}{comboResetDelay}}
+{\footnotesize\ttfamily \label{class_combat_script_a703197102e0683f2ea4574d8f9afc44b} 
+float Combat\+Script.\+combo\+Reset\+Delay = 1.\+5f\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a6bf15e75af466ed1635ac14b3bf94ce4}\index{CombatScript@{CombatScript}!comboResetTime@{comboResetTime}}
+\index{comboResetTime@{comboResetTime}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{comboResetTime}{comboResetTime}}
+{\footnotesize\ttfamily \label{class_combat_script_a6bf15e75af466ed1635ac14b3bf94ce4} 
+float Combat\+Script.\+combo\+Reset\+Time = 1f\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a15bda298794d3540f8e38ac498d4a145}\index{CombatScript@{CombatScript}!comboTimer@{comboTimer}}
+\index{comboTimer@{comboTimer}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{comboTimer}{comboTimer}}
+{\footnotesize\ttfamily \label{class_combat_script_a15bda298794d3540f8e38ac498d4a145} 
+float Combat\+Script.\+combo\+Timer = 0f\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a77b220da1a40d0f7eb57abce3485481c}\index{CombatScript@{CombatScript}!counterCoroutine@{counterCoroutine}}
+\index{counterCoroutine@{counterCoroutine}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{counterCoroutine}{counterCoroutine}}
+{\footnotesize\ttfamily \label{class_combat_script_a77b220da1a40d0f7eb57abce3485481c} 
+Coroutine Combat\+Script.\+counter\+Coroutine\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a6e06122a42bf5ed141c0c1f28892a576}\index{CombatScript@{CombatScript}!currentCombo@{currentCombo}}
+\index{currentCombo@{currentCombo}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{currentCombo}{currentCombo}}
+{\footnotesize\ttfamily \label{class_combat_script_a6e06122a42bf5ed141c0c1f28892a576} 
+int Combat\+Script.\+current\+Combo = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_ae3a2905b1895169f79b5e0202ade3414}\index{CombatScript@{CombatScript}!currentStep@{currentStep}}
+\index{currentStep@{currentStep}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{currentStep}{currentStep}}
+{\footnotesize\ttfamily \label{class_combat_script_ae3a2905b1895169f79b5e0202ade3414} 
+int Combat\+Script.\+current\+Step = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a62db7addb26f12709a771070bc1be9fb}\index{CombatScript@{CombatScript}!damageCoroutine@{damageCoroutine}}
+\index{damageCoroutine@{damageCoroutine}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{damageCoroutine}{damageCoroutine}}
+{\footnotesize\ttfamily \label{class_combat_script_a62db7addb26f12709a771070bc1be9fb} 
+Coroutine Combat\+Script.\+damage\+Coroutine\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a14bb0dc01191dfa24847ec4741e4ee3d}\index{CombatScript@{CombatScript}!enemyDetection@{enemyDetection}}
+\index{enemyDetection@{enemyDetection}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{enemyDetection}{enemyDetection}}
+{\footnotesize\ttfamily \label{class_combat_script_a14bb0dc01191dfa24847ec4741e4ee3d} 
+\doxymbox{\hyperlink{class_enemy_detection}{Enemy\+Detection}} Combat\+Script.\+enemy\+Detection\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_ae6414298b7bdc3b3e3612dd017060b08}\index{CombatScript@{CombatScript}!enemyManager@{enemyManager}}
+\index{enemyManager@{enemyManager}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{enemyManager}{enemyManager}}
+{\footnotesize\ttfamily \label{class_combat_script_ae6414298b7bdc3b3e3612dd017060b08} 
+\doxymbox{\hyperlink{class_enemy_manager}{Enemy\+Manager}} Combat\+Script.\+enemy\+Manager\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a38601079d4fcfd820d9c34938138c54d}\index{CombatScript@{CombatScript}!impulseSource@{impulseSource}}
+\index{impulseSource@{impulseSource}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{impulseSource}{impulseSource}}
+{\footnotesize\ttfamily \label{class_combat_script_a38601079d4fcfd820d9c34938138c54d} 
+Cinemachine\+Impulse\+Source Combat\+Script.\+impulse\+Source\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a8b6d4383ebda1a36aa6a11acf2739c7e}\index{CombatScript@{CombatScript}!isAttackingEnemy@{isAttackingEnemy}}
+\index{isAttackingEnemy@{isAttackingEnemy}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{isAttackingEnemy}{isAttackingEnemy}}
+{\footnotesize\ttfamily \label{class_combat_script_a8b6d4383ebda1a36aa6a11acf2739c7e} 
+bool Combat\+Script.\+is\+Attacking\+Enemy = false}
+
+\Hypertarget{class_combat_script_a6413321ff0f1474cf539956881344331}\index{CombatScript@{CombatScript}!isCountering@{isCountering}}
+\index{isCountering@{isCountering}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{isCountering}{isCountering}}
+{\footnotesize\ttfamily \label{class_combat_script_a6413321ff0f1474cf539956881344331} 
+bool Combat\+Script.\+is\+Countering = false}
+
+\Hypertarget{class_combat_script_aadbbdd56ee8674a7659a1ab92272e5dd}\index{CombatScript@{CombatScript}!lastAttackTime@{lastAttackTime}}
+\index{lastAttackTime@{lastAttackTime}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{lastAttackTime}{lastAttackTime}}
+{\footnotesize\ttfamily \label{class_combat_script_aadbbdd56ee8674a7659a1ab92272e5dd} 
+float Combat\+Script.\+last\+Attack\+Time = 0f\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_adc5aabde44e8d7a5b09a45b510672d8d}\index{CombatScript@{CombatScript}!lockedTarget@{lockedTarget}}
+\index{lockedTarget@{lockedTarget}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{lockedTarget}{lockedTarget}}
+{\footnotesize\ttfamily \label{class_combat_script_adc5aabde44e8d7a5b09a45b510672d8d} 
+\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}} Combat\+Script.\+locked\+Target\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a6270365b4a8be7d902fa37c35cb0af71}\index{CombatScript@{CombatScript}!longAttacks@{longAttacks}}
+\index{longAttacks@{longAttacks}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{longAttacks}{longAttacks}}
+{\footnotesize\ttfamily \label{class_combat_script_a6270365b4a8be7d902fa37c35cb0af71} 
+string \+[$\,$]\+ Combat\+Script.\+long\+Attacks = \{ "{}Attack\+L1"{}\}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a58344ccc86443fb970c95b6ef7dae0e5}\index{CombatScript@{CombatScript}!movementDuration@{movementDuration}}
+\index{movementDuration@{movementDuration}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{movementDuration}{movementDuration}}
+{\footnotesize\ttfamily \label{class_combat_script_a58344ccc86443fb970c95b6ef7dae0e5} 
+float Combat\+Script.\+movement\+Duration}
+
+\Hypertarget{class_combat_script_a602f050d9691a782e3ec1552aa8890fb}\index{CombatScript@{CombatScript}!movementInput@{movementInput}}
+\index{movementInput@{movementInput}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{movementInput}{movementInput}}
+{\footnotesize\ttfamily \label{class_combat_script_a602f050d9691a782e3ec1552aa8890fb} 
+\doxymbox{\hyperlink{class_movement_input}{Movement\+Input}} Combat\+Script.\+movement\+Input\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a71bde4d83ffb208354edf05a142870cb}\index{CombatScript@{CombatScript}!OnCounterAttack@{OnCounterAttack}}
+\index{OnCounterAttack@{OnCounterAttack}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{OnCounterAttack}{OnCounterAttack}}
+{\footnotesize\ttfamily \label{class_combat_script_a71bde4d83ffb208354edf05a142870cb} 
+Unity\+Event$<$\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}}$>$ Combat\+Script.\+On\+Counter\+Attack}
+
+\Hypertarget{class_combat_script_acd827146b756ea565c40bd4f26ae6087}\index{CombatScript@{CombatScript}!OnHit@{OnHit}}
+\index{OnHit@{OnHit}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{OnHit}{OnHit}}
+{\footnotesize\ttfamily \label{class_combat_script_acd827146b756ea565c40bd4f26ae6087} 
+Unity\+Event$<$\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}}$>$ Combat\+Script.\+On\+Hit}
+
+\Hypertarget{class_combat_script_a7decd677b81a2d8bfd1fc0c56fd1ebff}\index{CombatScript@{CombatScript}!OnTrajectory@{OnTrajectory}}
+\index{OnTrajectory@{OnTrajectory}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{OnTrajectory}{OnTrajectory}}
+{\footnotesize\ttfamily \label{class_combat_script_a7decd677b81a2d8bfd1fc0c56fd1ebff} 
+Unity\+Event$<$\doxymbox{\hyperlink{class_enemy_script}{Enemy\+Script}}$>$ Combat\+Script.\+On\+Trajectory}
+
+\Hypertarget{class_combat_script_a6c3699d05c6f6326d40ce5e0a36b13d8}\index{CombatScript@{CombatScript}!sword@{sword}}
+\index{sword@{sword}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{sword}{sword}}
+{\footnotesize\ttfamily \label{class_combat_script_a6c3699d05c6f6326d40ce5e0a36b13d8} 
+\doxymbox{\hyperlink{class_sword_color_controller}{Sword\+Color\+Controller}} Combat\+Script.\+sword}
+
+\Hypertarget{class_combat_script_aa54528e3f232ed5c7655c46e3a6591cb}\index{CombatScript@{CombatScript}!swordParticle@{swordParticle}}
+\index{swordParticle@{swordParticle}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{swordParticle}{swordParticle}}
+{\footnotesize\ttfamily \label{class_combat_script_aa54528e3f232ed5c7655c46e3a6591cb} 
+Particle\+System Combat\+Script.\+sword\+Particle\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_ae62803d8a709402d17044cfbb4d9409f}\index{CombatScript@{CombatScript}!swordParticle1@{swordParticle1}}
+\index{swordParticle1@{swordParticle1}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{swordParticle1}{swordParticle1}}
+{\footnotesize\ttfamily \label{class_combat_script_ae62803d8a709402d17044cfbb4d9409f} 
+Particle\+System Combat\+Script.\+sword\+Particle1\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_a02ea60b4e4eb1a4fffc130b1757989e8}\index{CombatScript@{CombatScript}!swordParticle2@{swordParticle2}}
+\index{swordParticle2@{swordParticle2}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{swordParticle2}{swordParticle2}}
+{\footnotesize\ttfamily \label{class_combat_script_a02ea60b4e4eb1a4fffc130b1757989e8} 
+Particle\+System Combat\+Script.\+sword\+Particle2\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_combat_script_ab97858e302c9f5af4dad2bc7ba647230}\index{CombatScript@{CombatScript}!swordParticle3@{swordParticle3}}
+\index{swordParticle3@{swordParticle3}!CombatScript@{CombatScript}}
+\doxysubsubsection{\texorpdfstring{swordParticle3}{swordParticle3}}
+{\footnotesize\ttfamily \label{class_combat_script_ab97858e302c9f5af4dad2bc7ba647230} 
+Particle\+System Combat\+Script.\+sword\+Particle3\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+Assets/\+\doxymbox{\hyperlink{_combat_script1_8cs}{Combat\+Script1.\+cs}}\end{DoxyCompactItemize}

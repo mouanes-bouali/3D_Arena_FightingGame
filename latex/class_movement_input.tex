@@ -1,0 +1,353 @@
+\doxysection{Movement\+Input Class Reference}
+\hypertarget{class_movement_input}{}\label{class_movement_input}\index{MovementInput@{MovementInput}}
+
+
+Inheritance diagram for Movement\+Input:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{class_movement_input__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Movement\+Input:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{class_movement_input__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_movement_input_a53d11a5266abc3605af95b74866c44c9}{Look\+At}} (Vector3 pos)
+\item 
+void \doxymbox{\hyperlink{class_movement_input_a4aa06ec7960467e8476d1909c4b31e68}{Rotate\+To\+Camera}} (Transform t)
+\item 
+void \doxymbox{\hyperlink{class_movement_input_a175bf797923d5ee53abd6a2e7ee4fdbe}{On\+Move}} (Input\+Value value)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Vector2 \doxymbox{\hyperlink{class_movement_input_ab8ee5e1f443c91b10363e14f8555e18a}{move\+Axis}}
+\item 
+float \doxymbox{\hyperlink{class_movement_input_a766e8c844f591f0c5c073075fca791d6}{movement\+Speed}} = 5f
+\item 
+float \doxymbox{\hyperlink{class_movement_input_a6f173fd77bfb450f6d2ea01f4f8cbdfe}{acceleration}} = 1
+\item 
+bool \doxymbox{\hyperlink{class_movement_input_ad9aaf6ccbe2c01e799a229e56b2d5bd3}{is\+Dashing}} = false
+\item 
+Transform \doxymbox{\hyperlink{class_movement_input_a35c9aa072c6c3ac400a15a865b73ccf7}{enemy}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_movement_input_a6f12743d59912013868bee0f9e6fe876}{Start}} ()
+\item 
+void \doxymbox{\hyperlink{class_movement_input_acb48645963777276c5bae7cddaaca20f}{Update}} ()
+\item 
+void \doxymbox{\hyperlink{class_movement_input_a25c2dcb0fc3e5d6edea0c0a18542f669}{Update\+Running\+State}} ()
+\item 
+void \doxymbox{\hyperlink{class_movement_input_acb73e3b396bcf33bb1a6209a10a9e586}{Handle\+Jump}} ()
+\item 
+System.\+Collections.\+IEnumerator \doxymbox{\hyperlink{class_movement_input_af126b244478d9b9a73a0415bc5ac6726}{Dash}} ()
+\item 
+void \doxymbox{\hyperlink{class_movement_input_a58bc1932285dd43f36432536667a0109}{Player\+Move\+And\+Rotation}} ()
+\item 
+void \doxymbox{\hyperlink{class_movement_input_acd25f21c74744ce75a315420387fb39b}{Input\+Magnitude}} ()
+\item 
+void \doxymbox{\hyperlink{class_movement_input_ab17e57928258e2830e883fb20c60a315}{On\+Disable}} ()
+\item 
+void \doxymbox{\hyperlink{class_movement_input_a33edb50fc7636cfb00cfc6de9d9a3685}{Detect\+Strafe\+Direction}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Animator \doxymbox{\hyperlink{class_movement_input_ab35556545e6d3b68c79b724ff28ddab9}{anim}}
+\item 
+Camera \doxymbox{\hyperlink{class_movement_input_a6df18fd5ce18040677aa18d0ac3f8dfd}{cam}}
+\item 
+Character\+Controller \doxymbox{\hyperlink{class_movement_input_a11420f3a067d9cdcc8fdb70a50e4b9d7}{controller}}
+\item 
+Vector3 \doxymbox{\hyperlink{class_movement_input_a402d1fc484355669fe037b3ad0abfa38}{desired\+Move\+Direction}}
+\item 
+Vector3 \doxymbox{\hyperlink{class_movement_input_ad4a8444fc3297635d054f8cabcae4a12}{move\+Vector}}
+\item 
+float \doxymbox{\hyperlink{class_movement_input_aaf6abeee5a57e42c9615b58ca5268299}{vertical\+Vel}}
+\item 
+float \doxymbox{\hyperlink{class_movement_input_a89c22c9b18ffa73541b5db3799f6be6a}{rotation\+Speed}} = 0.\+1f
+\item 
+float \doxymbox{\hyperlink{class_movement_input_a1c65254c05357b2fa89e54d3c34c505c}{fall\+Speed}} = .\+2f
+\item 
+float \doxymbox{\hyperlink{class_movement_input_a9303f427b1841c29160b9e41188600a0}{jumpsnumber}} = 0
+\item 
+float \doxymbox{\hyperlink{class_movement_input_a644fdb40aa75fbbce4f969959a70cc7c}{dash\+Speed}} = 20f
+\item 
+float \doxymbox{\hyperlink{class_movement_input_ae6a4b9409ba92cf613dd8d55138d9792}{dash\+Duration}} = 0.\+2f
+\item 
+float \doxymbox{\hyperlink{class_movement_input_a757f607228ae5be4070c288663f7b868}{dash\+Cooldown}} = 1f
+\item 
+bool \doxymbox{\hyperlink{class_movement_input_a33bb47acc9b47a775d112796949ec400}{can\+Dash}} = true
+\item 
+bool \doxymbox{\hyperlink{class_movement_input_a57cfbeb54e6d4ec9807a663ed9da6115}{block\+Rotation\+Player}}
+\item 
+bool \doxymbox{\hyperlink{class_movement_input_a855b9c07f9342dea52b7fcf0c4b34cdc}{is\+Grounded}}
+\item 
+float \doxymbox{\hyperlink{class_movement_input_a294d0a0be427e5254e011e7691b470f6}{run\+Speed\+Multiplier}} = 2.\+0f
+\item 
+\doxymbox{\hyperlink{class_dash}{Dash}} \doxymbox{\hyperlink{class_movement_input_ad899ed95ca8bedd2a76ec6a26784ed42}{glitch}}
+\item 
+bool \doxymbox{\hyperlink{class_movement_input_af64d9e98ac1f5b6d6b6e3b6859901ee5}{is\+Running}} = false
+\item 
+bool \doxymbox{\hyperlink{class_movement_input_a1b740234a6e3b672e5724905623380f0}{wants\+To\+Run}} = false
+\item 
+float \doxymbox{\hyperlink{class_movement_input_ad1f42a2b4ce8311eb929ade7c2abca43}{smoothed\+Strafe\+Direction}}
+\item 
+float \doxymbox{\hyperlink{class_movement_input_a30092bf2790249653d2cd55ec647c9aa}{direction\+Smoothing}} = 5f
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{class_movement_input_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_movement_input_af126b244478d9b9a73a0415bc5ac6726}\index{MovementInput@{MovementInput}!Dash@{Dash}}
+\index{Dash@{Dash}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{Dash()}{Dash()}}
+{\footnotesize\ttfamily \label{class_movement_input_af126b244478d9b9a73a0415bc5ac6726} 
+System.\+Collections.\+IEnumerator Movement\+Input.\+Dash (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a33edb50fc7636cfb00cfc6de9d9a3685}\index{MovementInput@{MovementInput}!DetectStrafeDirection@{DetectStrafeDirection}}
+\index{DetectStrafeDirection@{DetectStrafeDirection}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{DetectStrafeDirection()}{DetectStrafeDirection()}}
+{\footnotesize\ttfamily \label{class_movement_input_a33edb50fc7636cfb00cfc6de9d9a3685} 
+void Movement\+Input.\+Detect\+Strafe\+Direction (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_acb73e3b396bcf33bb1a6209a10a9e586}\index{MovementInput@{MovementInput}!HandleJump@{HandleJump}}
+\index{HandleJump@{HandleJump}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{HandleJump()}{HandleJump()}}
+{\footnotesize\ttfamily \label{class_movement_input_acb73e3b396bcf33bb1a6209a10a9e586} 
+void Movement\+Input.\+Handle\+Jump (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_acd25f21c74744ce75a315420387fb39b}\index{MovementInput@{MovementInput}!InputMagnitude@{InputMagnitude}}
+\index{InputMagnitude@{InputMagnitude}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{InputMagnitude()}{InputMagnitude()}}
+{\footnotesize\ttfamily \label{class_movement_input_acd25f21c74744ce75a315420387fb39b} 
+void Movement\+Input.\+Input\+Magnitude (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a53d11a5266abc3605af95b74866c44c9}\index{MovementInput@{MovementInput}!LookAt@{LookAt}}
+\index{LookAt@{LookAt}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{LookAt()}{LookAt()}}
+{\footnotesize\ttfamily \label{class_movement_input_a53d11a5266abc3605af95b74866c44c9} 
+void Movement\+Input.\+Look\+At (\begin{DoxyParamCaption}\item[{Vector3}]{pos}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_movement_input_ab17e57928258e2830e883fb20c60a315}\index{MovementInput@{MovementInput}!OnDisable@{OnDisable}}
+\index{OnDisable@{OnDisable}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{OnDisable()}{OnDisable()}}
+{\footnotesize\ttfamily \label{class_movement_input_ab17e57928258e2830e883fb20c60a315} 
+void Movement\+Input.\+On\+Disable (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a175bf797923d5ee53abd6a2e7ee4fdbe}\index{MovementInput@{MovementInput}!OnMove@{OnMove}}
+\index{OnMove@{OnMove}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{OnMove()}{OnMove()}}
+{\footnotesize\ttfamily \label{class_movement_input_a175bf797923d5ee53abd6a2e7ee4fdbe} 
+void Movement\+Input.\+On\+Move (\begin{DoxyParamCaption}\item[{Input\+Value}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_movement_input_a58bc1932285dd43f36432536667a0109}\index{MovementInput@{MovementInput}!PlayerMoveAndRotation@{PlayerMoveAndRotation}}
+\index{PlayerMoveAndRotation@{PlayerMoveAndRotation}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{PlayerMoveAndRotation()}{PlayerMoveAndRotation()}}
+{\footnotesize\ttfamily \label{class_movement_input_a58bc1932285dd43f36432536667a0109} 
+void Movement\+Input.\+Player\+Move\+And\+Rotation (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a4aa06ec7960467e8476d1909c4b31e68}\index{MovementInput@{MovementInput}!RotateToCamera@{RotateToCamera}}
+\index{RotateToCamera@{RotateToCamera}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{RotateToCamera()}{RotateToCamera()}}
+{\footnotesize\ttfamily \label{class_movement_input_a4aa06ec7960467e8476d1909c4b31e68} 
+void Movement\+Input.\+Rotate\+To\+Camera (\begin{DoxyParamCaption}\item[{Transform}]{t}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_movement_input_a6f12743d59912013868bee0f9e6fe876}\index{MovementInput@{MovementInput}!Start@{Start}}
+\index{Start@{Start}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{Start()}{Start()}}
+{\footnotesize\ttfamily \label{class_movement_input_a6f12743d59912013868bee0f9e6fe876} 
+void Movement\+Input.\+Start (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_acb48645963777276c5bae7cddaaca20f}\index{MovementInput@{MovementInput}!Update@{Update}}
+\index{Update@{Update}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{Update()}{Update()}}
+{\footnotesize\ttfamily \label{class_movement_input_acb48645963777276c5bae7cddaaca20f} 
+void Movement\+Input.\+Update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a25c2dcb0fc3e5d6edea0c0a18542f669}\index{MovementInput@{MovementInput}!UpdateRunningState@{UpdateRunningState}}
+\index{UpdateRunningState@{UpdateRunningState}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{UpdateRunningState()}{UpdateRunningState()}}
+{\footnotesize\ttfamily \label{class_movement_input_a25c2dcb0fc3e5d6edea0c0a18542f669} 
+void Movement\+Input.\+Update\+Running\+State (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{class_movement_input_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_movement_input_a6f173fd77bfb450f6d2ea01f4f8cbdfe}\index{MovementInput@{MovementInput}!acceleration@{acceleration}}
+\index{acceleration@{acceleration}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{acceleration}{acceleration}}
+{\footnotesize\ttfamily \label{class_movement_input_a6f173fd77bfb450f6d2ea01f4f8cbdfe} 
+float Movement\+Input.\+acceleration = 1}
+
+\Hypertarget{class_movement_input_ab35556545e6d3b68c79b724ff28ddab9}\index{MovementInput@{MovementInput}!anim@{anim}}
+\index{anim@{anim}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{anim}{anim}}
+{\footnotesize\ttfamily \label{class_movement_input_ab35556545e6d3b68c79b724ff28ddab9} 
+Animator Movement\+Input.\+anim\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a57cfbeb54e6d4ec9807a663ed9da6115}\index{MovementInput@{MovementInput}!blockRotationPlayer@{blockRotationPlayer}}
+\index{blockRotationPlayer@{blockRotationPlayer}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{blockRotationPlayer}{blockRotationPlayer}}
+{\footnotesize\ttfamily \label{class_movement_input_a57cfbeb54e6d4ec9807a663ed9da6115} 
+bool Movement\+Input.\+block\+Rotation\+Player\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a6df18fd5ce18040677aa18d0ac3f8dfd}\index{MovementInput@{MovementInput}!cam@{cam}}
+\index{cam@{cam}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{cam}{cam}}
+{\footnotesize\ttfamily \label{class_movement_input_a6df18fd5ce18040677aa18d0ac3f8dfd} 
+Camera Movement\+Input.\+cam\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a33bb47acc9b47a775d112796949ec400}\index{MovementInput@{MovementInput}!canDash@{canDash}}
+\index{canDash@{canDash}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{canDash}{canDash}}
+{\footnotesize\ttfamily \label{class_movement_input_a33bb47acc9b47a775d112796949ec400} 
+bool Movement\+Input.\+can\+Dash = true\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a11420f3a067d9cdcc8fdb70a50e4b9d7}\index{MovementInput@{MovementInput}!controller@{controller}}
+\index{controller@{controller}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{controller}{controller}}
+{\footnotesize\ttfamily \label{class_movement_input_a11420f3a067d9cdcc8fdb70a50e4b9d7} 
+Character\+Controller Movement\+Input.\+controller\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a757f607228ae5be4070c288663f7b868}\index{MovementInput@{MovementInput}!dashCooldown@{dashCooldown}}
+\index{dashCooldown@{dashCooldown}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{dashCooldown}{dashCooldown}}
+{\footnotesize\ttfamily \label{class_movement_input_a757f607228ae5be4070c288663f7b868} 
+float Movement\+Input.\+dash\+Cooldown = 1f\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_ae6a4b9409ba92cf613dd8d55138d9792}\index{MovementInput@{MovementInput}!dashDuration@{dashDuration}}
+\index{dashDuration@{dashDuration}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{dashDuration}{dashDuration}}
+{\footnotesize\ttfamily \label{class_movement_input_ae6a4b9409ba92cf613dd8d55138d9792} 
+float Movement\+Input.\+dash\+Duration = 0.\+2f\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a644fdb40aa75fbbce4f969959a70cc7c}\index{MovementInput@{MovementInput}!dashSpeed@{dashSpeed}}
+\index{dashSpeed@{dashSpeed}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{dashSpeed}{dashSpeed}}
+{\footnotesize\ttfamily \label{class_movement_input_a644fdb40aa75fbbce4f969959a70cc7c} 
+float Movement\+Input.\+dash\+Speed = 20f\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a402d1fc484355669fe037b3ad0abfa38}\index{MovementInput@{MovementInput}!desiredMoveDirection@{desiredMoveDirection}}
+\index{desiredMoveDirection@{desiredMoveDirection}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{desiredMoveDirection}{desiredMoveDirection}}
+{\footnotesize\ttfamily \label{class_movement_input_a402d1fc484355669fe037b3ad0abfa38} 
+Vector3 Movement\+Input.\+desired\+Move\+Direction\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a30092bf2790249653d2cd55ec647c9aa}\index{MovementInput@{MovementInput}!directionSmoothing@{directionSmoothing}}
+\index{directionSmoothing@{directionSmoothing}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{directionSmoothing}{directionSmoothing}}
+{\footnotesize\ttfamily \label{class_movement_input_a30092bf2790249653d2cd55ec647c9aa} 
+float Movement\+Input.\+direction\+Smoothing = 5f\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a35c9aa072c6c3ac400a15a865b73ccf7}\index{MovementInput@{MovementInput}!enemy@{enemy}}
+\index{enemy@{enemy}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{enemy}{enemy}}
+{\footnotesize\ttfamily \label{class_movement_input_a35c9aa072c6c3ac400a15a865b73ccf7} 
+Transform Movement\+Input.\+enemy}
+
+\Hypertarget{class_movement_input_a1c65254c05357b2fa89e54d3c34c505c}\index{MovementInput@{MovementInput}!fallSpeed@{fallSpeed}}
+\index{fallSpeed@{fallSpeed}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{fallSpeed}{fallSpeed}}
+{\footnotesize\ttfamily \label{class_movement_input_a1c65254c05357b2fa89e54d3c34c505c} 
+float Movement\+Input.\+fall\+Speed = .\+2f\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_ad899ed95ca8bedd2a76ec6a26784ed42}\index{MovementInput@{MovementInput}!glitch@{glitch}}
+\index{glitch@{glitch}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{glitch}{glitch}}
+{\footnotesize\ttfamily \label{class_movement_input_ad899ed95ca8bedd2a76ec6a26784ed42} 
+\doxymbox{\hyperlink{class_dash}{Dash}} Movement\+Input.\+glitch\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_ad9aaf6ccbe2c01e799a229e56b2d5bd3}\index{MovementInput@{MovementInput}!isDashing@{isDashing}}
+\index{isDashing@{isDashing}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{isDashing}{isDashing}}
+{\footnotesize\ttfamily \label{class_movement_input_ad9aaf6ccbe2c01e799a229e56b2d5bd3} 
+bool Movement\+Input.\+is\+Dashing = false}
+
+\Hypertarget{class_movement_input_a855b9c07f9342dea52b7fcf0c4b34cdc}\index{MovementInput@{MovementInput}!isGrounded@{isGrounded}}
+\index{isGrounded@{isGrounded}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{isGrounded}{isGrounded}}
+{\footnotesize\ttfamily \label{class_movement_input_a855b9c07f9342dea52b7fcf0c4b34cdc} 
+bool Movement\+Input.\+is\+Grounded\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_af64d9e98ac1f5b6d6b6e3b6859901ee5}\index{MovementInput@{MovementInput}!isRunning@{isRunning}}
+\index{isRunning@{isRunning}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{isRunning}{isRunning}}
+{\footnotesize\ttfamily \label{class_movement_input_af64d9e98ac1f5b6d6b6e3b6859901ee5} 
+bool Movement\+Input.\+is\+Running = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a9303f427b1841c29160b9e41188600a0}\index{MovementInput@{MovementInput}!jumpsnumber@{jumpsnumber}}
+\index{jumpsnumber@{jumpsnumber}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{jumpsnumber}{jumpsnumber}}
+{\footnotesize\ttfamily \label{class_movement_input_a9303f427b1841c29160b9e41188600a0} 
+float Movement\+Input.\+jumpsnumber = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_ab8ee5e1f443c91b10363e14f8555e18a}\index{MovementInput@{MovementInput}!moveAxis@{moveAxis}}
+\index{moveAxis@{moveAxis}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{moveAxis}{moveAxis}}
+{\footnotesize\ttfamily \label{class_movement_input_ab8ee5e1f443c91b10363e14f8555e18a} 
+Vector2 Movement\+Input.\+move\+Axis}
+
+\Hypertarget{class_movement_input_a766e8c844f591f0c5c073075fca791d6}\index{MovementInput@{MovementInput}!movementSpeed@{movementSpeed}}
+\index{movementSpeed@{movementSpeed}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{movementSpeed}{movementSpeed}}
+{\footnotesize\ttfamily \label{class_movement_input_a766e8c844f591f0c5c073075fca791d6} 
+float Movement\+Input.\+movement\+Speed = 5f}
+
+\Hypertarget{class_movement_input_ad4a8444fc3297635d054f8cabcae4a12}\index{MovementInput@{MovementInput}!moveVector@{moveVector}}
+\index{moveVector@{moveVector}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{moveVector}{moveVector}}
+{\footnotesize\ttfamily \label{class_movement_input_ad4a8444fc3297635d054f8cabcae4a12} 
+Vector3 Movement\+Input.\+move\+Vector\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a89c22c9b18ffa73541b5db3799f6be6a}\index{MovementInput@{MovementInput}!rotationSpeed@{rotationSpeed}}
+\index{rotationSpeed@{rotationSpeed}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{rotationSpeed}{rotationSpeed}}
+{\footnotesize\ttfamily \label{class_movement_input_a89c22c9b18ffa73541b5db3799f6be6a} 
+float Movement\+Input.\+rotation\+Speed = 0.\+1f\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a294d0a0be427e5254e011e7691b470f6}\index{MovementInput@{MovementInput}!runSpeedMultiplier@{runSpeedMultiplier}}
+\index{runSpeedMultiplier@{runSpeedMultiplier}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{runSpeedMultiplier}{runSpeedMultiplier}}
+{\footnotesize\ttfamily \label{class_movement_input_a294d0a0be427e5254e011e7691b470f6} 
+float Movement\+Input.\+run\+Speed\+Multiplier = 2.\+0f\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_ad1f42a2b4ce8311eb929ade7c2abca43}\index{MovementInput@{MovementInput}!smoothedStrafeDirection@{smoothedStrafeDirection}}
+\index{smoothedStrafeDirection@{smoothedStrafeDirection}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{smoothedStrafeDirection}{smoothedStrafeDirection}}
+{\footnotesize\ttfamily \label{class_movement_input_ad1f42a2b4ce8311eb929ade7c2abca43} 
+float Movement\+Input.\+smoothed\+Strafe\+Direction\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_aaf6abeee5a57e42c9615b58ca5268299}\index{MovementInput@{MovementInput}!verticalVel@{verticalVel}}
+\index{verticalVel@{verticalVel}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{verticalVel}{verticalVel}}
+{\footnotesize\ttfamily \label{class_movement_input_aaf6abeee5a57e42c9615b58ca5268299} 
+float Movement\+Input.\+vertical\+Vel\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_movement_input_a1b740234a6e3b672e5724905623380f0}\index{MovementInput@{MovementInput}!wantsToRun@{wantsToRun}}
+\index{wantsToRun@{wantsToRun}!MovementInput@{MovementInput}}
+\doxysubsubsection{\texorpdfstring{wantsToRun}{wantsToRun}}
+{\footnotesize\ttfamily \label{class_movement_input_a1b740234a6e3b672e5724905623380f0} 
+bool Movement\+Input.\+wants\+To\+Run = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+Assets/\+\doxymbox{\hyperlink{_movement_input_8cs}{Movement\+Input.\+cs}}\end{DoxyCompactItemize}

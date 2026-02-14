@@ -158,7 +158,7 @@ public class Combat : MonoBehaviour
     }
     public void timeslow()
     {
-        Time.timeScale = 0.1f; // 30% of normal speed
+        Time.timeScale = 0.2f; // 30% of normal speed
         Time.fixedDeltaTime = 0.02f * Time.timeScale;
         sloweffect.SetActive(true);
         cameracontroler.transform.rotation = Quaternion.identity;

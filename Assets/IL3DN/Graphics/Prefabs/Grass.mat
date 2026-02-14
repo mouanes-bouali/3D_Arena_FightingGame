@@ -13,14 +13,15 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _ALPHATEST_ON
+  - _DISABLE_DECALS
   - _DISABLE_SSR
   - _DISABLE_SSR_TRANSPARENT
   m_InvalidKeywords:
   - _NORMALMAP_TANGENT_SPACE
   m_LightmapFlags: 2
   m_EnableInstancingVariants: 1
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 2475
+  m_DoubleSidedGI: 1
+  m_CustomRenderQueue: 2450
   stringTagMap:
     MotionVector: User
     RenderType: TransparentCutout
@@ -163,7 +164,7 @@ Material:
     - _DisplacementLockTilingScale: 1
     - _DisplacementMode: 0
     - _DoubleSidedEnable: 0
-    - _DoubleSidedGIMode: 2
+    - _DoubleSidedGIMode: 1
     - _DoubleSidedNormalMode: 0
     - _DstBlend: 0
     - _DstBlend2: 0
@@ -230,7 +231,7 @@ Material:
     - _StencilWriteMaskGBuffer: 15
     - _StencilWriteMaskMV: 41
     - _SubsurfaceMask: 1
-    - _SupportDecals: 1
+    - _SupportDecals: 0
     - _SurfaceType: 0
     - _TexWorldScale: 1
     - _TexWorldScaleEmissive: 1
@@ -253,23 +254,23 @@ Material:
     - _ZTestGBuffer: 3
     - _ZTestTransparent: 4
     - _ZWrite: 1
-    - _alpha: 0.16
+    - _alpha: 0.4
     - _height: 1.19
     - _smothness: -0.2
     - _windIntense: 0.1
     - _windspeed: 0.21
     m_Colors:
     - _BaseColor: {r: 0.86415094, g: 0.27228904, b: 0.27228904, a: 1}
-    - _Color: {r: 0.735849, g: 0.29142287, b: 0.25407612, a: 1}
+    - _Color: {r: 0.6792453, g: 0.423715, b: 0.4024208, a: 1}
     - _DiffusionProfileAsset: {r: 0, g: 0, b: 0, a: 0}
     - _DoubleSidedConstants: {r: -1, g: -1, b: -1, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissiveColor: {r: 0, g: 0, b: 0, a: 1}
     - _EmissiveColorLDR: {r: 0, g: 0, b: 0, a: 1}
-    - _Hcolor: {r: 0.3207547, g: 0.12043428, b: 0.2539812, a: 0}
+    - _Hcolor: {r: 0.0603773, g: 0, b: 0.040251523, a: 0}
     - _InvPrimScale: {r: 1, g: 1, b: 0, a: 0}
     - _IridescenceThicknessRemap: {r: 0, g: 1, b: 0, a: 0}
-    - _NearFarRange: {r: 103.9, g: 87.9, b: 0, a: 0}
+    - _NearFarRange: {r: 106.42, g: 87.9, b: 0, a: 0}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
     - _ThicknessRemap: {r: 0, g: 1, b: 0, a: 0}
     - _TransmittanceColor: {r: 1, g: 1, b: 1, a: 1}

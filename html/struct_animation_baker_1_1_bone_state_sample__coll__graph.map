@@ -1,0 +1,7 @@
+<map id="AnimationBaker.BoneStateSample" name="AnimationBaker.BoneStateSample">
+<area shape="rect" id="Node000001" title=" " alt="" coords="101,269,269,376"/>
+<area shape="rect" id="Node000002" href="$struct_animation_baker_1_1_bone_state_sample_1_1_vector3_s.html" title=" " alt="" coords="5,16,173,165"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,163,160,254,154,254,119,168"/>
+<area shape="rect" id="Node000003" href="$struct_animation_baker_1_1_bone_state_sample_1_1_quaternion_s.html" title=" " alt="" coords="197,5,365,176"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="248,174,216,255,211,252,244,177"/>
+</map>

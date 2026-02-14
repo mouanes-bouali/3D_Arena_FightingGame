@@ -1,0 +1,257 @@
+\doxysection{enemie\+IA Class Reference}
+\hypertarget{classenemie_i_a}{}\label{classenemie_i_a}\index{enemieIA@{enemieIA}}
+
+
+Inheritance diagram for enemie\+IA:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classenemie_i_a__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for enemie\+IA:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classenemie_i_a__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classenemie_i_a_a19d99ba1d4481bcfe5a0734e297aade3}{timeslow}} ()
+\item 
+void \doxymbox{\hyperlink{classenemie_i_a_ac85830ef6c3933d5e966dd54382cb208}{timeback}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Transform \doxymbox{\hyperlink{classenemie_i_a_a525835c5f71b7eb5bdae538b9f46ea8d}{player}}
+\item 
+float \doxymbox{\hyperlink{classenemie_i_a_a919d9b11a276f04c25ff2847be99fec0}{move\+Speed}} = 2f
+\item 
+float \doxymbox{\hyperlink{classenemie_i_a_a0cf5c68044fa2302e7ce57fbac64d56e}{circle\+Distance}} = 3f
+\item 
+bool \doxymbox{\hyperlink{classenemie_i_a_a6e2daa5fde3aebe68b6f007ef8c97513}{canmove}} = true
+\item 
+Game\+Object \doxymbox{\hyperlink{classenemie_i_a_a6321b61b4e9830d6c2bc59b57069e585}{sloweffect}}
+\item 
+Camera \doxymbox{\hyperlink{classenemie_i_a_a4814e8f66676831e7f764f140927012a}{cameracontroler}}
+\item 
+\doxymbox{\hyperlink{class_mouse_direction_tracker}{Mouse\+Direction\+Tracker}} \doxymbox{\hyperlink{classenemie_i_a_af7fe1b0a7faf51751d3b69ab3abc9dec}{direction\+Tracker}}
+\item 
+Animator \doxymbox{\hyperlink{classenemie_i_a_a5003f8d55e5d0adfc1fff3f25ae4a09d}{anim}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classenemie_i_a_a70d64ec7db1177354c340d7a291e81ab}{Start}} ()
+\item 
+void \doxymbox{\hyperlink{classenemie_i_a_adca818321eac6622a6b1c521bc23bed2}{Update}} ()
+\item 
+void \doxymbox{\hyperlink{classenemie_i_a_a996a7c348fa5bc4b11f182b648e2c0e9}{Circle\+Around\+Player}} ()
+\item 
+void \doxymbox{\hyperlink{classenemie_i_a_a536f52cfa2cb09d2f2f6f33d7e2e25bf}{Start\+Faint}} ()
+\item 
+void \doxymbox{\hyperlink{classenemie_i_a_ab0c8fb108fe8f80bce45bde0d31541d1}{Faint\+Behavior}} ()
+\item 
+void \doxymbox{\hyperlink{classenemie_i_a_ab18522ec526af35d4cd85714b992d1e3}{Start\+Attack}} ()
+\item 
+void \doxymbox{\hyperlink{classenemie_i_a_a0ddaac75c67d21ba2ae63f15edaccbe8}{Attack\+Behavior}} ()
+\item 
+void \doxymbox{\hyperlink{classenemie_i_a_a3dc6575a057e0ab7f370d786672fcbfd}{Start\+Retreat}} ()
+\item 
+void \doxymbox{\hyperlink{classenemie_i_a_af7ecee81942c7f83e37ac2274d027da6}{Retreat\+Behavior}} ()
+\item 
+void \doxymbox{\hyperlink{classenemie_i_a_abdc106e6aaff0d67426e064e86ca0be0}{Pick\+New\+Circle\+Direction}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_a_i_attacker}{AIAttacker}} \doxymbox{\hyperlink{classenemie_i_a_acae4a553d87698ed5fb355b9cf90d499}{ai\+Attack}}
+\item 
+Vector3 \doxymbox{\hyperlink{classenemie_i_a_a30489bdd27a8f21bde92a2911b5e4c64}{circle\+Dir}}
+\item 
+string \doxymbox{\hyperlink{classenemie_i_a_a562ebaf87a70b3d806a903f6445ff2d6}{current\+State}} = "{}Circle"{}
+\item 
+float \doxymbox{\hyperlink{classenemie_i_a_a80be7de045f45f6b1f32e494a7214cd2}{state\+Timer}} = 0f
+\item 
+float \doxymbox{\hyperlink{classenemie_i_a_acaa60d3cc9924f7deb7cfb637a35c2a6}{circle\+Angle}} = 0f
+\item 
+float \doxymbox{\hyperlink{classenemie_i_a_a1f376522d2ceedc14d1f1ffdef619c7b}{circle\+Speed}} = 1f
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{classenemie_i_a_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classenemie_i_a_a0ddaac75c67d21ba2ae63f15edaccbe8}\index{enemieIA@{enemieIA}!AttackBehavior@{AttackBehavior}}
+\index{AttackBehavior@{AttackBehavior}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{AttackBehavior()}{AttackBehavior()}}
+{\footnotesize\ttfamily \label{classenemie_i_a_a0ddaac75c67d21ba2ae63f15edaccbe8} 
+void enemie\+IA.\+Attack\+Behavior (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{classenemie_i_a_a996a7c348fa5bc4b11f182b648e2c0e9}\index{enemieIA@{enemieIA}!CircleAroundPlayer@{CircleAroundPlayer}}
+\index{CircleAroundPlayer@{CircleAroundPlayer}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{CircleAroundPlayer()}{CircleAroundPlayer()}}
+{\footnotesize\ttfamily \label{classenemie_i_a_a996a7c348fa5bc4b11f182b648e2c0e9} 
+void enemie\+IA.\+Circle\+Around\+Player (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{classenemie_i_a_ab0c8fb108fe8f80bce45bde0d31541d1}\index{enemieIA@{enemieIA}!FaintBehavior@{FaintBehavior}}
+\index{FaintBehavior@{FaintBehavior}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{FaintBehavior()}{FaintBehavior()}}
+{\footnotesize\ttfamily \label{classenemie_i_a_ab0c8fb108fe8f80bce45bde0d31541d1} 
+void enemie\+IA.\+Faint\+Behavior (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{classenemie_i_a_abdc106e6aaff0d67426e064e86ca0be0}\index{enemieIA@{enemieIA}!PickNewCircleDirection@{PickNewCircleDirection}}
+\index{PickNewCircleDirection@{PickNewCircleDirection}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{PickNewCircleDirection()}{PickNewCircleDirection()}}
+{\footnotesize\ttfamily \label{classenemie_i_a_abdc106e6aaff0d67426e064e86ca0be0} 
+void enemie\+IA.\+Pick\+New\+Circle\+Direction (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{classenemie_i_a_af7ecee81942c7f83e37ac2274d027da6}\index{enemieIA@{enemieIA}!RetreatBehavior@{RetreatBehavior}}
+\index{RetreatBehavior@{RetreatBehavior}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{RetreatBehavior()}{RetreatBehavior()}}
+{\footnotesize\ttfamily \label{classenemie_i_a_af7ecee81942c7f83e37ac2274d027da6} 
+void enemie\+IA.\+Retreat\+Behavior (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{classenemie_i_a_a70d64ec7db1177354c340d7a291e81ab}\index{enemieIA@{enemieIA}!Start@{Start}}
+\index{Start@{Start}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{Start()}{Start()}}
+{\footnotesize\ttfamily \label{classenemie_i_a_a70d64ec7db1177354c340d7a291e81ab} 
+void enemie\+IA.\+Start (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{classenemie_i_a_ab18522ec526af35d4cd85714b992d1e3}\index{enemieIA@{enemieIA}!StartAttack@{StartAttack}}
+\index{StartAttack@{StartAttack}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{StartAttack()}{StartAttack()}}
+{\footnotesize\ttfamily \label{classenemie_i_a_ab18522ec526af35d4cd85714b992d1e3} 
+void enemie\+IA.\+Start\+Attack (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{classenemie_i_a_a536f52cfa2cb09d2f2f6f33d7e2e25bf}\index{enemieIA@{enemieIA}!StartFaint@{StartFaint}}
+\index{StartFaint@{StartFaint}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{StartFaint()}{StartFaint()}}
+{\footnotesize\ttfamily \label{classenemie_i_a_a536f52cfa2cb09d2f2f6f33d7e2e25bf} 
+void enemie\+IA.\+Start\+Faint (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{classenemie_i_a_a3dc6575a057e0ab7f370d786672fcbfd}\index{enemieIA@{enemieIA}!StartRetreat@{StartRetreat}}
+\index{StartRetreat@{StartRetreat}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{StartRetreat()}{StartRetreat()}}
+{\footnotesize\ttfamily \label{classenemie_i_a_a3dc6575a057e0ab7f370d786672fcbfd} 
+void enemie\+IA.\+Start\+Retreat (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{classenemie_i_a_ac85830ef6c3933d5e966dd54382cb208}\index{enemieIA@{enemieIA}!timeback@{timeback}}
+\index{timeback@{timeback}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{timeback()}{timeback()}}
+{\footnotesize\ttfamily \label{classenemie_i_a_ac85830ef6c3933d5e966dd54382cb208} 
+void enemie\+IA.\+timeback (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classenemie_i_a_a19d99ba1d4481bcfe5a0734e297aade3}\index{enemieIA@{enemieIA}!timeslow@{timeslow}}
+\index{timeslow@{timeslow}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{timeslow()}{timeslow()}}
+{\footnotesize\ttfamily \label{classenemie_i_a_a19d99ba1d4481bcfe5a0734e297aade3} 
+void enemie\+IA.\+timeslow (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classenemie_i_a_adca818321eac6622a6b1c521bc23bed2}\index{enemieIA@{enemieIA}!Update@{Update}}
+\index{Update@{Update}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{Update()}{Update()}}
+{\footnotesize\ttfamily \label{classenemie_i_a_adca818321eac6622a6b1c521bc23bed2} 
+void enemie\+IA.\+Update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{classenemie_i_a_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classenemie_i_a_acae4a553d87698ed5fb355b9cf90d499}\index{enemieIA@{enemieIA}!aiAttack@{aiAttack}}
+\index{aiAttack@{aiAttack}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{aiAttack}{aiAttack}}
+{\footnotesize\ttfamily \label{classenemie_i_a_acae4a553d87698ed5fb355b9cf90d499} 
+\doxymbox{\hyperlink{class_a_i_attacker}{AIAttacker}} enemie\+IA.\+ai\+Attack\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classenemie_i_a_a5003f8d55e5d0adfc1fff3f25ae4a09d}\index{enemieIA@{enemieIA}!anim@{anim}}
+\index{anim@{anim}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{anim}{anim}}
+{\footnotesize\ttfamily \label{classenemie_i_a_a5003f8d55e5d0adfc1fff3f25ae4a09d} 
+Animator enemie\+IA.\+anim}
+
+\Hypertarget{classenemie_i_a_a4814e8f66676831e7f764f140927012a}\index{enemieIA@{enemieIA}!cameracontroler@{cameracontroler}}
+\index{cameracontroler@{cameracontroler}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{cameracontroler}{cameracontroler}}
+{\footnotesize\ttfamily \label{classenemie_i_a_a4814e8f66676831e7f764f140927012a} 
+Camera enemie\+IA.\+cameracontroler}
+
+\Hypertarget{classenemie_i_a_a6e2daa5fde3aebe68b6f007ef8c97513}\index{enemieIA@{enemieIA}!canmove@{canmove}}
+\index{canmove@{canmove}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{canmove}{canmove}}
+{\footnotesize\ttfamily \label{classenemie_i_a_a6e2daa5fde3aebe68b6f007ef8c97513} 
+bool enemie\+IA.\+canmove = true}
+
+\Hypertarget{classenemie_i_a_acaa60d3cc9924f7deb7cfb637a35c2a6}\index{enemieIA@{enemieIA}!circleAngle@{circleAngle}}
+\index{circleAngle@{circleAngle}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{circleAngle}{circleAngle}}
+{\footnotesize\ttfamily \label{classenemie_i_a_acaa60d3cc9924f7deb7cfb637a35c2a6} 
+float enemie\+IA.\+circle\+Angle = 0f\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classenemie_i_a_a30489bdd27a8f21bde92a2911b5e4c64}\index{enemieIA@{enemieIA}!circleDir@{circleDir}}
+\index{circleDir@{circleDir}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{circleDir}{circleDir}}
+{\footnotesize\ttfamily \label{classenemie_i_a_a30489bdd27a8f21bde92a2911b5e4c64} 
+Vector3 enemie\+IA.\+circle\+Dir\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classenemie_i_a_a0cf5c68044fa2302e7ce57fbac64d56e}\index{enemieIA@{enemieIA}!circleDistance@{circleDistance}}
+\index{circleDistance@{circleDistance}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{circleDistance}{circleDistance}}
+{\footnotesize\ttfamily \label{classenemie_i_a_a0cf5c68044fa2302e7ce57fbac64d56e} 
+float enemie\+IA.\+circle\+Distance = 3f}
+
+\Hypertarget{classenemie_i_a_a1f376522d2ceedc14d1f1ffdef619c7b}\index{enemieIA@{enemieIA}!circleSpeed@{circleSpeed}}
+\index{circleSpeed@{circleSpeed}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{circleSpeed}{circleSpeed}}
+{\footnotesize\ttfamily \label{classenemie_i_a_a1f376522d2ceedc14d1f1ffdef619c7b} 
+float enemie\+IA.\+circle\+Speed = 1f\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classenemie_i_a_a562ebaf87a70b3d806a903f6445ff2d6}\index{enemieIA@{enemieIA}!currentState@{currentState}}
+\index{currentState@{currentState}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{currentState}{currentState}}
+{\footnotesize\ttfamily \label{classenemie_i_a_a562ebaf87a70b3d806a903f6445ff2d6} 
+string enemie\+IA.\+current\+State = "{}Circle"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classenemie_i_a_af7fe1b0a7faf51751d3b69ab3abc9dec}\index{enemieIA@{enemieIA}!directionTracker@{directionTracker}}
+\index{directionTracker@{directionTracker}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{directionTracker}{directionTracker}}
+{\footnotesize\ttfamily \label{classenemie_i_a_af7fe1b0a7faf51751d3b69ab3abc9dec} 
+\doxymbox{\hyperlink{class_mouse_direction_tracker}{Mouse\+Direction\+Tracker}} enemie\+IA.\+direction\+Tracker}
+
+\Hypertarget{classenemie_i_a_a919d9b11a276f04c25ff2847be99fec0}\index{enemieIA@{enemieIA}!moveSpeed@{moveSpeed}}
+\index{moveSpeed@{moveSpeed}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{moveSpeed}{moveSpeed}}
+{\footnotesize\ttfamily \label{classenemie_i_a_a919d9b11a276f04c25ff2847be99fec0} 
+float enemie\+IA.\+move\+Speed = 2f}
+
+\Hypertarget{classenemie_i_a_a525835c5f71b7eb5bdae538b9f46ea8d}\index{enemieIA@{enemieIA}!player@{player}}
+\index{player@{player}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{player}{player}}
+{\footnotesize\ttfamily \label{classenemie_i_a_a525835c5f71b7eb5bdae538b9f46ea8d} 
+Transform enemie\+IA.\+player}
+
+\Hypertarget{classenemie_i_a_a6321b61b4e9830d6c2bc59b57069e585}\index{enemieIA@{enemieIA}!sloweffect@{sloweffect}}
+\index{sloweffect@{sloweffect}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{sloweffect}{sloweffect}}
+{\footnotesize\ttfamily \label{classenemie_i_a_a6321b61b4e9830d6c2bc59b57069e585} 
+Game\+Object enemie\+IA.\+sloweffect}
+
+\Hypertarget{classenemie_i_a_a80be7de045f45f6b1f32e494a7214cd2}\index{enemieIA@{enemieIA}!stateTimer@{stateTimer}}
+\index{stateTimer@{stateTimer}!enemieIA@{enemieIA}}
+\doxysubsubsection{\texorpdfstring{stateTimer}{stateTimer}}
+{\footnotesize\ttfamily \label{classenemie_i_a_a80be7de045f45f6b1f32e494a7214cd2} 
+float enemie\+IA.\+state\+Timer = 0f\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+Assets/\+enemie/\+\doxymbox{\hyperlink{enemie_i_a_8cs}{enemie\+IA.\+cs}}\end{DoxyCompactItemize}
