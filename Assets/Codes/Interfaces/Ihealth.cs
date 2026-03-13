@@ -1,12 +1,13 @@
 using UnityEngine;
 
 
-public interface Ihealth 
+public interface IHealth
 {
-    int CurrentHealth{get;}
-    int MaxHealth{get;} 
-    bool IsAlive{get;}   
-void takeDamage(float damage);
-void heal(float amount);
-bool isDead();
+    float CurrentHP { get; }
+    float MaxHP     { get; }
+    bool  IsAlive   { get; }
+    void  TakeDamage(float damage);
+    void  Heal(float amount);
+    void  Die();
 }
+

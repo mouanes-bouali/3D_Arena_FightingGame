@@ -35,7 +35,7 @@ ModelImporter:
       takeName: Take 001
       internalID: 0
       firstFrame: 0
-      lastFrame: 66
+      lastFrame: 80
       wrapMode: 0
       orientationOffsetY: -97.37
       level: 0
@@ -56,21 +56,14 @@ ModelImporter:
       curves: []
       events:
       - time: 0.033542283
-        functionName: timeslow
+        functionName: AE_HitboxOn
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.09066394
-        functionName: timeback
-        data: 
-        objectReferenceParameter: {instanceID: 0}
-        floatParameter: 0
-        intParameter: 0
-        messageOptions: 0
-      - time: 0.11773941
-        functionName: TriggerSlash
+      - time: 0.26667124
+        functionName: AE_HitboxOff
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0

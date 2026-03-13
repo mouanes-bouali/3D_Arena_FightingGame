@@ -1,18 +1,19 @@
 using UnityEngine;
 using System.Collections;
+using System;
 
 [RequireComponent(typeof(CharacterController))]
-[RequireComponent(typeof(PlayerInputHandler))]
+
 public class PlayerMovmentController : MonoBehaviour
 {
     // ========== REFERENCES ==========
     private PlayerMovementLogic movement;
-    private PlayerInputHandler inputHandler;
+    private IInputHandler inputHandler;
     private CharacterController controller;
-    private Animator anim;
+    
     
     [Header("Camera")]
-    [SerializeField] private CameraSystem cameraSystem;
+    [SerializeField] private ICameraManager cameraSystem;
     
     [Header("Settings")]
     [SerializeField] private float moveSpeed = 5f;
@@ -24,6 +25,9 @@ public class PlayerMovmentController : MonoBehaviour
     [SerializeField] private float fallSpeed = 0.2f;
     [SerializeField] private float rotationSpeed = 0.1f;
     float cameracoldown= 0f;
+    private float speedOverride = 1f;
+    private bool lockon= false;
+    
     
     
     [Header("Visual Effects")]
@@ -33,11 +37,10 @@ public class PlayerMovmentController : MonoBehaviour
     void Start()
     {
         controller = GetComponent<CharacterController>();
-        inputHandler = GetComponent<PlayerInputHandler>();
-        anim = GetComponent<Animator>();
+      
+       
         
-        if (cameraSystem == null)
-            cameraSystem = FindAnyObjectByType<CameraSystem>();
+       
         
         // Create logic instance
         movement = new PlayerMovementLogic();
@@ -51,7 +54,7 @@ public class PlayerMovmentController : MonoBehaviour
         movement.rotationSpeed = rotationSpeed;
         
     }
-    
+    public void SetCamera(ICameraManager cam) => cameraSystem = cam;
     // ========== UPDATE ==========
     void Update()
     {
@@ -61,31 +64,36 @@ public class PlayerMovmentController : MonoBehaviour
         movement.rotation = transform.rotation;
         
         // Get input
-        PlayerInputData input = inputHandler.GetCurrentInput();
+        PlayerInputData input = inputHandler.ConsumeInput();
         
         // Update logic
         movement.Update(Time.deltaTime);
         
         // === LOCK-ON TOGGLE ===
-        
+       
         if (input.lockOnPressed && cameracoldown <= 0f)
-        {
+        { lockon=!lockon;
+            if(cameraSystem !=null)
             cameraSystem.ToggleLockOn();
+            Debug.Log("Raising CameraModeFree: " + lockon);
+            CharacterEvents.RaiseCameraModeFree(gameObject,lockon);
             cameracoldown = 2.4f; 
         }
         cameracoldown -= Time.deltaTime;
-        
+        Transform camTransform = cameraSystem is BotCameraManager 
+    ? transform 
+    : Camera.main.transform;
         // === MOVEMENT ===
-        if (!movement.isDashing)
+        if (ActionChecker.CheckCanMove(gameObject))
         {
             // Get direction from active camera mode
             Vector3 worldDirection = cameraSystem.ActiveMode.GetMovementDirection(
                 input.moveAxis, 
                 transform, 
-                Camera.main.transform
+                camTransform
             );
-            
-            if (movement.TryMove(worldDirection, input.runHeld, out Vector3 movementDelta))
+           
+            if (movement.TryMove(worldDirection, input.runHeld && ActionChecker.CheckCanRun(gameObject), out Vector3 movementDelta))
             {
                 controller.Move(movementDelta);
                 
@@ -93,19 +101,19 @@ public class PlayerMovmentController : MonoBehaviour
                 float inputMagnitude = input.moveAxis.magnitude;
                 float speedMultiplier = input.runHeld ? runSpeedMultiplier : 1f;
                 float animMagnitude = inputMagnitude * speedMultiplier;
-                anim.SetFloat("InputMagnitude", animMagnitude, 0.1f, Time.deltaTime);
+                CharacterEvents.RaiseMoveBlend(gameObject,animMagnitude);
             }
             else
             {
-                anim.SetFloat("InputMagnitude", 0, 0.1f, Time.deltaTime);
+                CharacterEvents.RaiseMoveStopped(gameObject);
             }
             
             // Strafe direction
             float strafeDir = movement.CalculateStrafeDirection(input.moveAxis);
-            anim.SetFloat("StrafeDirection", strafeDir);
+            CharacterEvents.RaiseStrafeBlend(gameObject, strafeDir);
         }
         
-        // === ROTATION ===
+        if(ActionChecker.CheckCanMove(gameObject)){
         Quaternion targetRotation = cameraSystem.ActiveMode.GetTargetRotation(
             transform.position, 
             input.moveAxis, 
@@ -115,22 +123,26 @@ public class PlayerMovmentController : MonoBehaviour
         if (targetRotation != Quaternion.identity)
         {
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed);
-        }
+        }}
         
         // === JUMP ===
         if (input.jumpPressed && movement.TryJump())
         {
-            anim.SetTrigger("Jump");
+            CharacterEvents.RaiseJump(gameObject);
         }
         
         // === DASH ===
-        if (input.dashPressed && movement.CanDash())
-        {
+        if (input.dashPressed && movement.CanDash() && ActionChecker.CheckCanDash(gameObject))
+        { 
             Vector3 dashDir = cameraSystem.ActiveMode.GetMovementDirection(
                 input.moveAxis, 
                 transform, 
                 Camera.main.transform
             );
+            var state = ActionState.All;
+            state.OnDash();
+            ActionChecker.SetState(gameObject, state);
+             
             
             if (dashDir.magnitude < 0.1f)
                 dashDir = transform.forward;
@@ -138,11 +150,11 @@ public class PlayerMovmentController : MonoBehaviour
             if (movement.TryDash(dashDir, out Vector3 dashVelocity))
             {
                 StartCoroutine(ApplyDash(dashVelocity));
-                anim.SetTrigger("Dash");
+                CharacterEvents.RaiseDash(gameObject);
                 
-                if (dashVisuals != null)
-                    dashVisuals.SpawnDashHologram();
+                
             }
+           
         }
         
         // === VERTICAL MOVEMENT ===
@@ -150,7 +162,7 @@ public class PlayerMovmentController : MonoBehaviour
         controller.Move(verticalMovement);
         
         // === SYNC ANIMATOR ===
-        anim.SetBool("isGrounded", movement.isGrounded);
+        CharacterEvents.RaiseGrounded(gameObject, movement.isGrounded);
     }
     
     // ========== HELPER METHODS ==========
@@ -164,6 +176,9 @@ public class PlayerMovmentController : MonoBehaviour
             elapsed += Time.deltaTime;
             yield return null;
         }
+         var state = ActionState.All;
+    state.OnDashEnd();
+    ActionChecker.SetState(gameObject, state);
     }
     
     public void DisableMovement()
@@ -178,6 +193,38 @@ public class PlayerMovmentController : MonoBehaviour
     
     private void OnDisable()
     {
-        anim.SetFloat("InputMagnitude", 0);
+        CharacterEvents.RaiseMoveStopped(gameObject);
     }
+    public void SetInput(IInputHandler input)
+    {
+        inputHandler=input;
+    }
+    public void SetSpeedOverride(float multiplier)
+{
+    speedOverride = multiplier;
+}
+    public void ApplyProfile(CharacterProfile profile)
+{
+    moveSpeed          = profile.moveSpeed;
+    runSpeedMultiplier = profile.runSpeedMultiplier;
+    dashSpeed          = profile.dashSpeed;
+    dashDuration       = profile.dashDuration;
+    dashCooldown       = profile.dashCooldown;
+    jumpForce          = profile.jumpForce;
+    fallSpeed          = profile.fallSpeed;
+    rotationSpeed      = profile.rotationSpeed;
+    inputHandler=profile.inputHandler;
+
+    if (movement != null)
+    {
+        movement.moveSpeed          = moveSpeed;
+        movement.runSpeedMultiplier = runSpeedMultiplier;
+        movement.dashSpeed          = dashSpeed;
+        movement.dashDuration       = dashDuration;
+        movement.dashCooldown       = dashCooldown;
+        movement.jumpForce          = jumpForce;
+        movement.fallSpeed          = fallSpeed;
+        movement.rotationSpeed      = rotationSpeed;
+    }
+}
 }

@@ -1,4 +1,6 @@
+using System.Collections;
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 public enum CameraModeType
 {
@@ -7,7 +9,7 @@ public enum CameraModeType
     Cinematic
 }
 
-public class CameraSystem : MonoBehaviour
+public class PlayerCameraManager : MonoBehaviour,ICameraManager
 {
     [Header("Camera Objects")]
     [SerializeField] private List<GameObject> cameraObjects;
@@ -27,9 +29,14 @@ public class CameraSystem : MonoBehaviour
     private CameraModeType currentMode;
 
     public CameraMode ActiveMode => activeMode;
-
+   public float shakeDuration =0.2f;
+   public float shakeIntensity=0.8f;
     void Start()
     {
+
+      
+        CharacterEvents.OnHitColider+=startshake;
+        CharacterEvents.OnParry +=startshakeParry;
         if (cameraObjects.Count != cameraTypes.Count)
         {
             Debug.LogError("Camera objects and camera types count mismatch!");
@@ -56,6 +63,7 @@ public class CameraSystem : MonoBehaviour
 
     public void ToggleLockOn()
     {
+        Debug.Log("Toggling Lock-On");
         if (currentMode == CameraModeType.LockOn)
             ActivateMode(CameraModeType.FreeLook);
         else
@@ -96,4 +104,30 @@ public class CameraSystem : MonoBehaviour
     }
 
     public Transform GetEnemy() => enemy;
+void startshakeParry(GameObject gameObject1) =>ShakeCamera(shakeIntensity,shakeDuration);
+    void startshake(GameObject gameObject,GameObject gameObject1) =>ShakeCamera(shakeIntensity,shakeDuration);
+    public void ShakeCamera(float intensity, float duration)
+{
+    StartCoroutine(Shake(intensity, duration));
+}
+public CinemachineCamera GetActiveCamera()
+{
+    return cameraRegistry[currentMode].GetComponent<CinemachineCamera>();
+}
+public IEnumerator Shake( float magnitude,float duration)
+{
+    var perlin = this.GetActiveCamera()
+                 .GetCinemachineComponent(CinemachineCore.Stage.Noise)
+                 as CinemachineBasicMultiChannelPerlin;
+
+    if (perlin == null)
+    {
+        Debug.LogWarning("No noise profile on active camera");
+        yield break;
+    }
+
+    perlin.AmplitudeGain = magnitude;
+    yield return new WaitForSeconds(duration);
+    perlin.AmplitudeGain = 0f;
+}
 }

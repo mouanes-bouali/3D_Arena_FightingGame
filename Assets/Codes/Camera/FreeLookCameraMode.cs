@@ -24,10 +24,24 @@ public class FreeLookCameraMode : CameraMode
         return (forward * input.y + right * input.x).normalized;
     }
     
-    public override Quaternion GetTargetRotation(Vector3 playerPos, Vector2 input, Transform enemy)
-    {
-        // In free look, player rotates with movement
-        // This is handled in PlayerController by facing movement direction
+   public override Quaternion GetTargetRotation(Vector3 playerPos, Vector2 input, Transform enemy)
+{
+    // No input — don't rotate
+    if (input.magnitude < 0.1f)
         return Quaternion.identity;
-    }
+
+    // Get movement direction relative to camera
+    Vector3 forward = cameraTransform.forward;
+    Vector3 right   = cameraTransform.right;
+
+    forward.y = 0;
+    right.y   = 0;
+    forward.Normalize();
+    right.Normalize();
+
+    Vector3 moveDirection = (forward * input.y + right * input.x).normalized;
+
+    // Return rotation facing that direction
+    return Quaternion.LookRotation(moveDirection);
+}
 }

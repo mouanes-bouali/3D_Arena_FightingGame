@@ -128,7 +128,7 @@ public class PlayerMovementLogic : IMovable
     }
     
     public bool TryDash(Vector3 direction, out Vector3 dashVelocity)
-    {
+    {   
         if (!CanDash())
         {
             dashVelocity = Vector3.zero;

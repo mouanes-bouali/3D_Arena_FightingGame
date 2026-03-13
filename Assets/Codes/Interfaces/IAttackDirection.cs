@@ -1,8 +1,8 @@
 using UnityEngine;
 public enum AttackDirection
 {
-    upward,
-    downward,
+    Up,
+    Down,
     Left,
     Right,
     None

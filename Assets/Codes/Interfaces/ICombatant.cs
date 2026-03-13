@@ -2,18 +2,24 @@ using UnityEngine;
 public enum combatState
 {
     Idle,
+    Moving,      // ADD
     Attacking,
     Defending,
     Dashing,
-    Dodging
+    Dodging,
+    Charging,    // ADD
+    ShadowStep,  // ADD
+    Stunned,     // ADD
+    Dead         // ADD
 }
-public interface ICombatant 
-{combatState CurrentCombatState{get;}
-void attack();
-void Dash();
-void dodge();
-void defend();
-void Idle();
-void stopActions();
-
+public interface ICombatant
+{
+    float PostureGauge    { get; }
+    float MaxPostureGauge { get; }
+    float SpiritGauge     { get; }
+    bool  IsStunned       { get; }
+    void  ReceivePostureDamage(float amount);
+    bool  TryDeflect();
+    bool  TryAttack(AttackType type);
+    bool  ActivateLimitBreak();
 }

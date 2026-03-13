@@ -1,0 +1,399 @@
+using System;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class CombatSystem : MonoBehaviour
+{
+    // =====================================================================
+    // REFERENCES
+    // =====================================================================
+    private CombatLogic     combatLogic;
+    private DefendHandler   defendHandler;
+    private DirectionReader directionReader;
+
+    private float deflectWindow;
+private float blockConsume;
+private float projectileConsume;
+private float reverseAttackConsume;
+private float  lightAttackDamage;
+private float  lightPostureDamage;
+ [SerializeField]  private GameObject hurtBoxGameObject;
+private CharacterVFX characterVFX;
+
+    [SerializeField] private Collider         hurtbox;
+   
+    [SerializeField] private Transform spawnPointArrow;
+
+    public CharacterProfile characterProfile;
+
+    // =====================================================================
+    // RUNTIME STATE
+    // =====================================================================
+    
+    private PlayerInputData input;
+
+    private AttackDirection attackDir        = AttackDirection.None;
+    private AttackDirection defendDir        = AttackDirection.None;
+    private ICameraManager cameraManager;
+
+    private bool            wasBlockPressed  = false;
+    public  bool            BlockJustPressed { get; private set; }
+
+    private bool            isParryWindowOpen   = false;      // opened by attacker when hitbox is active
+    private bool            isReadingDefend     = false;      // prevents overlapping coroutines
+    private float           defendReadTimer     = 0f;
+   
+    private float parryPressTimer = 0f;
+private const float PARRY_PRESS_WINDOW = 5f;
+
+
+     [SerializeField]     private  float moveDistance = 3f; // How far to move
+     [SerializeField]     private   float moveDuration = 0.3f; // How long the movement takes
+     
+    private CharacterBase characterBase;// ~0.333s – limits coroutine spam
+
+    private IInputHandler inputHandler;
+
+    private bool canClear= false;
+    public bool isAttacking=false;
+
+    
+    [SerializeField]  private Transform playerTransform;
+    // =====================================================================
+    // INIT
+    // =====================================================================
+    void Awake()
+    {
+        // FIXED: create HurtBox instance directly – no GetComponent risk
+        
+
+        
+
+        directionReader = new DirectionReader(Mouse.current, Camera.main);
+        combatLogic     = new CombatLogic();
+        defendHandler   = new DefendHandler();
+
+        CharacterEvents.OnHitColider += OnHitReceived;
+
+        // instantiate arrows as children
+        GameObject up    = Instantiate(characterProfile.directionArrowUp,    spawnPointArrow);
+        GameObject down  = Instantiate(characterProfile.directionArrowDown,  spawnPointArrow);
+        GameObject left  = Instantiate(characterProfile.directionArrowLeft,  spawnPointArrow);
+        GameObject right = Instantiate(characterProfile.directionArrowRight, spawnPointArrow);
+
+        // position them at the spawn point
+        up.transform.localPosition    = Vector3.zero;
+        up.transform.localRotation    = Quaternion.identity;
+        down.transform.localPosition  = Vector3.zero;
+        down.transform.localRotation  = Quaternion.identity;
+        left.transform.localPosition  = Vector3.zero;
+        left.transform.localRotation  = Quaternion.identity;
+        right.transform.localPosition = Vector3.zero;
+        right.transform.localRotation = Quaternion.identity;
+
+        // start hidden
+        up.SetActive(false);
+        down.SetActive(false);
+        left.SetActive(false);
+        right.SetActive(false);
+
+        directionReader.SetUp(up);
+        directionReader.SetDown(down);
+        directionReader.SetLeft(left);
+        directionReader.SetRight(right);
+
+        
+
+
+       
+    }
+    void Start()
+    { cameraManager=GetComponent<ICameraManager>();
+        hurtbox.enabled=false;
+        characterBase=GetComponent<CharacterBase>();
+        hurtBoxGameObject.GetComponent<HurtBox>().SetSelf(gameObject);
+       
+    }
+    public void SetInput(IInputHandler input)
+    {
+        inputHandler=input;
+        // in CombatSystem.SetInput()
+
+
+    Debug.Log("CombatSystem input set: " + input.GetType().Name);
+
+
+    }
+
+    void OnDestroy()
+    {
+        CharacterEvents.OnHitColider -= OnHitReceived;
+    }
+
+    // =====================================================================
+    // UPDATE
+    // =====================================================================
+    void Update()
+    {
+        
+
+  
+   
+
+
+
+
+
+
+
+        input = inputHandler.PeekInput();
+        combatLogic.Tick(Time.deltaTime);
+                Debug.Log("can attack"+ActionChecker.CheckCanAttack(gameObject));
+
+       if (input.blockPressed && !wasBlockPressed)
+    parryPressTimer = PARRY_PRESS_WINDOW; // start window on press
+
+if (parryPressTimer > 0f)
+    parryPressTimer -= Time.deltaTime;
+
+ BlockJustPressed = parryPressTimer > 0f;
+ 
+        if (input.attackPressed && ActionChecker.CheckCanAttack(gameObject))
+        {Debug.Log("can attack"+ActionChecker.CheckCanAttack(gameObject));
+         
+            ActionChecker.OnAttack(gameObject);
+                ActionChecker.DisableAttack(gameObject);
+            StartCoroutine(directionReader.Read(0.45f, (direction) =>
+            {
+                attackDir = direction;
+                // FIXED: render arrow immediately so player sees the chosen direction
+                directionReader.RenderArrow(direction);
+                StartCoroutine(DashForward(moveDistance));
+                combatLogic.Attack(gameObject, direction);
+            }));
+        }
+
+        // === DEFEND ===
+        // Update defend state (holding block)
+        defendHandler.SetDefend(input.blockPressed);
+          
+        if (input.blockPressed && ActionChecker.CheckCanBlock(gameObject) && characterBase.SpiritGauge>blockConsume)
+        {  Debug.Log("blockiiing");
+            defendReadTimer -= Time.deltaTime;
+            CharacterEvents.RaiseDefend(gameObject,true);
+              canClear= true;
+                isReadingDefend = true;
+                 
+                 ActionChecker.DisableRun(gameObject);
+                  CharacterEvents.RaiseConsumeEnergy(gameObject,blockConsume);
+                
+                StartCoroutine(directionReader.Read(0f, (direction) =>
+                {
+                    
+                    isReadingDefend = false;
+                    if(defendDir!=direction){
+                        directionReader.HideAllArrows();
+                    directionReader.RenderArrow(direction);
+                    }
+                   defendDir = direction;
+                }));
+            
+        }
+        else // block not pressed
+        {
+
+            
+                  ActionChecker.EnableRun(gameObject);
+            defendReadTimer = 0f;
+            isReadingDefend = false;
+                        CharacterEvents.RaiseDefend(gameObject,false);
+                        if(canClear) StartCoroutine(DisableArrows(0.4f));
+
+                        canClear= false;
+              
+                        
+
+          
+        }
+
+        wasBlockPressed = input.blockPressed;
+    }
+
+    // =====================================================================
+    // PUBLIC ACCESSORS
+    // =====================================================================
+    public bool            IsDefending()   => defendHandler.GetDefendState();
+    public bool            IsParryOpen()   => isParryWindowOpen;
+    public AttackDirection DefendDirection => defendDir;
+
+    // =====================================================================
+    // ANIMATION EVENTS
+    // =====================================================================
+    public void AE_HitboxOn()
+    {
+        hurtbox.enabled=true;
+  
+        // Show the direction of this attack
+        
+        StartCoroutine(ParryWindowRoutine());
+        CharacterEvents.RaiseCancelWindowClose(gameObject);
+    }
+
+  
+
+    public void AE_HitboxOff()
+    {
+        hurtbox.enabled=false;
+      
+         ActionChecker.EnableAttack(gameObject);
+        ActionChecker.OnAttackEnd(gameObject);
+        CharacterEvents.RaiseCancelWindowOpen(gameObject);
+        isParryWindowOpen = false;
+         StartCoroutine(DisableArrows(0.86f));
+         isAttacking=false;
+         // clear after attack ends
+       
+    }
+    public void SetCharacterBase(CharacterBase character)
+    {
+        characterBase=character;
+    }
+
+    // =====================================================================
+    // PARRY WINDOW
+    // =====================================================================
+    private IEnumerator ParryWindowRoutine()
+    {   Debug.Log("parry is open");
+
+        isParryWindowOpen = true;
+        yield return new WaitForSeconds(deflectWindow);
+        isParryWindowOpen = false;
+        Debug.Log("parry is close");
+    }
+
+    // =====================================================================
+    // HIT RESOLUTION
+    // =====================================================================
+    private void OnHitReceived(GameObject attacker, GameObject defender)
+{
+    if (attacker != gameObject) return; // only MY hits
+
+    CombatSystem defenderCombat = defender.GetComponent<CombatSystem>();
+    CharacterBase defenderBase  = defender.GetComponent<CharacterBase>();
+    if (defenderCombat == null) return;
+
+    bool dirMatches   = attackDir == defenderCombat.DefendDirection;
+    bool perfectParry = defenderCombat.BlockJustPressed
+                     && this.IsParryOpen()
+                   ;
+                   Debug.Log("parry is ()"+perfectParry);
+                   Debug.Log("parry is dfender  ()"+defenderCombat.BlockJustPressed);
+
+    if (defenderCombat.IsDefending())
+    {
+        if (perfectParry)
+        {  Debug.Log("parried");
+            characterBase.ReceivePostureDamage(lightPostureDamage ); // attacker punished
+            CharacterEvents.RaiseParry(defender);
+        }
+        else if (dirMatches)
+        {
+            defenderBase.ReceivePostureDamage(5f);
+            CharacterEvents.RaiseDefendEffect(defender);
+           
+           StartCoroutine(DashBackward(1.5f));
+        }
+        else
+        {
+            defenderBase.TakeDamage(lightAttackDamage);
+            defenderBase.ReceivePostureDamage(lightPostureDamage);
+            CharacterEvents.RaiseHit(defender);
+        }
+    }
+    else
+    {
+        defenderBase.TakeDamage(10f);
+        defenderBase.ReceivePostureDamage(15f);
+        CharacterEvents.RaiseHit(defender);
+    }
+}
+    private IEnumerator DisableArrows(float time)
+    {
+       yield return new  WaitForSeconds(time);
+       directionReader.HideAllArrows();
+    }
+    public void ApplyProfile(CharacterProfile profile)
+{
+    deflectWindow        = profile.deflectWindow;
+    blockConsume         = profile.blockConsume;
+    projectileConsume    = profile.projectileConsume;
+    reverseAttackConsume = profile.reverseAttackconsume;
+    inputHandler=profile.inputHandler;
+    lightAttackDamage=profile.lightDamage;
+    lightPostureDamage=profile.lightPostureDamage;
+}
+
+ private IEnumerator DashForward(float moveDistance)
+{
+    float timer = 0f;
+    Vector3 startPosition  = transform.position;
+    Vector3 targetPosition;
+
+    Transform enemy = cameraManager.GetEnemy();
+
+    if (enemy != null && cameraManager.ActiveMode is LockOnCameraMode)
+    {
+        // locked on — dash toward enemy
+        Vector3 dirToEnemy = (enemy.position - transform.position).normalized;
+        targetPosition     = startPosition + dirToEnemy * moveDistance;
+    }
+    else
+    {
+        // free look — dash forward
+        targetPosition = startPosition + transform.forward * moveDistance;
+    }
+
+    while (timer < moveDuration)
+    {
+        timer += Time.deltaTime;
+        transform.position = Vector3.Lerp(startPosition, targetPosition, timer / moveDuration);
+        yield return null;
+    }
+}
+private IEnumerator DashBackward(float distance)
+{
+    float timer = 0f;
+    Vector3 startPosition = transform.position;
+    Vector3 targetPosition;
+    
+    Transform enemy = cameraManager.GetEnemy();
+    
+    if (enemy != null && cameraManager.ActiveMode is LockOnCameraMode)
+    {
+        // Locked on - dash AWAY from enemy
+        Vector3 dirAwayFromEnemy = (transform.position - enemy.position).normalized;
+        targetPosition = startPosition + dirAwayFromEnemy * distance;
+    }
+    else
+    {
+        // Free look - dash backward (opposite of forward)
+        targetPosition = startPosition - transform.forward * distance;
+    }
+    
+    while (timer < moveDuration)
+    {
+        timer += Time.deltaTime;
+        transform.position = Vector3.Lerp(startPosition, targetPosition, timer / moveDuration);
+        yield return null;
+    }
+}
+public void ForceResetAttack()
+{
+    hurtbox.enabled  = false;
+    isAttacking      = false;
+    isParryWindowOpen = false;
+    StopAllCoroutines(); // kills any direction reader coroutine mid-read
+}
+
+}
