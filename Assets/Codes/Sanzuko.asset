@@ -16,8 +16,9 @@ MonoBehaviour:
   characterIcon: {fileID: 0}
   maxHP: 100
   maxPosture: 100
+  maxEnergy: 3
   postureRecoveryRate: 8
-  spiritMaxBars: 5
+  spiritMaxBars: 3
   deflectWindow: 0.67
   moveSpeed: 3.38
   runSpeedMultiplier: 2.38
@@ -27,9 +28,9 @@ MonoBehaviour:
   jumpForce: 13.1
   fallSpeed: 0.48
   rotationSpeed: 0.14
-  chargeRate: 0.08
-  dashconsume: 0.06
-  blockConsume: 0
+  chargeRate: 0.6
+  dashconsume: 0.4
+  blockConsume: 0.008
   projectileConsume: 0.41
   reverseAttackconsume: 0.74
   lightDamage: 7.6

@@ -327,11 +327,11 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 1
   serializedVersion: 3
-  m_TransitionDuration: 0.25
+  m_TransitionDuration: 0
   m_TransitionOffset: 0
-  m_ExitTime: 0.8125
-  m_HasExitTime: 0
-  m_HasFixedDuration: 1
+  m_ExitTime: 0.05
+  m_HasExitTime: 1
+  m_HasFixedDuration: 0
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
@@ -1089,7 +1089,7 @@ AnimatorController:
     m_Type: 4
     m_DefaultFloat: 0
     m_DefaultInt: 0
-    m_DefaultBool: 0
+    m_DefaultBool: 1
     m_Controller: {fileID: 9100000}
   - m_Name: canCancel
     m_Type: 4
@@ -1278,7 +1278,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: 'Attack2 '
-  m_Speed: 0.84
+  m_Speed: 0.72
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 4479544983017046914}
@@ -1554,7 +1554,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Attack_Combo_01_01_Anim
-  m_Speed: 0.84
+  m_Speed: 0.85
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 4201358325405626259}
@@ -1753,7 +1753,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: attackair
-  m_Speed: 0.8
+  m_Speed: 0.71
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: -5465306886776705409}

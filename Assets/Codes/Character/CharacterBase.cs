@@ -27,6 +27,8 @@ public abstract class CharacterBase : MonoBehaviour
     protected float maxPosture;
     protected float postureRecoveryRate;
     protected float deflectWindow;
+    public float maxEnergy;
+
     protected int spiritMaxBars;
 
     // =====================================================================
@@ -61,6 +63,11 @@ public abstract class CharacterBase : MonoBehaviour
     private CombatSystem combatSystem;
     protected IInputHandler inputHandler;
     private ComponentsManager componentsManager;
+
+    // =====================================================================
+    // EVENT DELEGATES - stored to allow proper unsubscription
+    // =====================================================================
+    private Action<GameObject> onHitDelegate;
 
     // =====================================================================
     // PUBLIC PROPERTIES - Single source of truth
@@ -159,15 +166,15 @@ public abstract class CharacterBase : MonoBehaviour
     // SPIRIT METHODS
     // =====================================================================
     public void AddSpirit(float amount)
-    {
+    {    if(spiritFill==maxEnergy) return;
         if (stunManager.IsDead) return;  // Use stunManager
         spiritFill = Mathf.Min(spiritMaxBars, spiritFill + amount);
         currentSpiritBars = Mathf.FloorToInt(spiritFill);
         OnSpiritChanged?.Invoke(this, spiritFill);
     }
 
-    public void ConsumeSpirit(GameObject gameObject, float amount)
-    {
+    public void ConsumeSpirit(GameObject owner, float amount)
+    {   if(owner != gameObject) return;
         spiritFill = Mathf.Max(0f, spiritFill - amount);
         currentSpiritBars = Mathf.FloorToInt(spiritFill);
         OnSpiritChanged?.Invoke(this, spiritFill);
@@ -206,14 +213,15 @@ public abstract class CharacterBase : MonoBehaviour
             componentsManager = gameObject.AddComponent<ComponentsManager>();
             
         stunManager.Init(this, animController, componentsManager, this);
-        
+        animController.SubscribeToEvents();
         ActionChecker.Register(gameObject);
+        ActionChecker.EnableAll(gameObject);
         CharacterEvents.OnConsumeEnergy += ConsumeSpirit;
         CharacterEvents.OnDash += OnDashHandler;
         
         currentHP = maxHP;
         currentPosture = 0f;
-        spiritFill = 0f;
+   
         currentSpiritBars = 0;
     }
 
@@ -225,11 +233,14 @@ public abstract class CharacterBase : MonoBehaviour
         if (bootstrap != null && combatSystem != null)
             combatSystem.characterProfile = bootstrap.GetProfile();
 
-        CharacterEvents.OnHit += (target) =>
+        // Create and store the OnHit delegate for proper unsubscription
+        onHitDelegate = (target) =>
         {
             if (target != gameObject) return;
             stunManager.ApplyHitStun(attackStunTime);
         };
+        
+        CharacterEvents.OnHit += onHitDelegate;
 
         OnHealthChanged?.Invoke(this, currentHP);
         OnSpiritChanged?.Invoke(this, spiritFill);
@@ -240,6 +251,10 @@ public abstract class CharacterBase : MonoBehaviour
     {
         CharacterEvents.OnDash -= OnDashHandler;
         CharacterEvents.OnConsumeEnergy -= ConsumeSpirit;
+        
+        // Unsubscribe from OnHit event using the stored delegate
+        if (onHitDelegate != null)
+            CharacterEvents.OnHit -= onHitDelegate;
     }
 
     protected virtual void Update()
@@ -306,6 +321,7 @@ public abstract class CharacterBase : MonoBehaviour
     {
         maxHP = profile.maxHP;
         maxPosture = profile.maxPosture;
+        maxEnergy = profile.maxEnergy;
         postureRecoveryRate = profile.postureRecoveryRate;
         deflectWindow = profile.deflectWindow;
         spiritMaxBars = profile.spiritMaxBars;
@@ -318,8 +334,8 @@ public abstract class CharacterBase : MonoBehaviour
 
         currentHP = maxHP;
         currentPosture = 0f;
-        spiritFill = 0f;
-        currentSpiritBars = 0;
+        spiritFill = 1f;
+        currentSpiritBars = 1;
     }
 
     // =====================================================================

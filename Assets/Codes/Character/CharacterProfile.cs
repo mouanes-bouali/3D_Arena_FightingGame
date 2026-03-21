@@ -11,6 +11,7 @@ public class CharacterProfile : ScriptableObject
     [Header("Stats")]
     public float maxHP;
     public float maxPosture;
+    public float   maxEnergy = 3;
     public float postureRecoveryRate;
     public int   spiritMaxBars;
     public float deflectWindow;

@@ -18,7 +18,7 @@ public class CharacterBootstrap : MonoBehaviour
      [SerializeField] bool aBot=false;
      private ICameraManager cameraManager;
 
-    private void Start()
+    private void Awake()
     {
         if (profile == null)
         {
@@ -45,7 +45,9 @@ public class CharacterBootstrap : MonoBehaviour
         combatSystem.ApplyProfile(profile);
         combatSystem.SetCharacterBase(character);
         playerMovmentController.ApplyProfile(profile);
+         combatSystem.SetInput(inputHandler);
           if (aBot){
+           
         BotCameraManager botCam = GetComponent<BotCameraManager>(); // ← get from GameObject
         playerMovmentController.SetCamera(botCam);
         // target set later by MatchManager

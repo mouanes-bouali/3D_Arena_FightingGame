@@ -31,12 +31,12 @@ public class PlayerCameraManager : MonoBehaviour,ICameraManager
     public CameraMode ActiveMode => activeMode;
    public float shakeDuration =0.2f;
    public float shakeIntensity=0.8f;
-    void Start()
+    void Awake()
     {
-
-      
-        CharacterEvents.OnHitColider+=startshake;
-        CharacterEvents.OnParry +=startshakeParry;
+        // Ensure event listeners are set up after scene reload
+        CharacterEvents.OnHitColider += startshake;
+        CharacterEvents.OnParry += startshakeParry;
+        
         if (cameraObjects.Count != cameraTypes.Count)
         {
             Debug.LogError("Camera objects and camera types count mismatch!");
@@ -58,7 +58,19 @@ public class PlayerCameraManager : MonoBehaviour,ICameraManager
             }
         }
 
-        ActivateMode(CameraModeType.FreeLook);
+        ActivateMode(CameraModeType.LockOn);
+    }
+
+    void OnDestroy()
+    {
+        // Unsubscribe from events to prevent memory leaks
+        CharacterEvents.OnHitColider -= startshake;
+        CharacterEvents.OnParry -= startshakeParry;
+    }
+
+    void Start()
+    {
+        // Start method remains for any start-specific initialization
     }
 
     public void ToggleLockOn()
