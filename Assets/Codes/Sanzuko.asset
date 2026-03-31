@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f739bc235c5c0964db49efdd3562b045, type: 3}
+  m_Name: Sanzuko
+  m_EditorClassIdentifier: 
+  characterName: Sanzuko
+  characterIcon: {fileID: 0}
+  maxHP: 100
+  maxPosture: 100
+  maxEnergy: 3
+  postureRecoveryRate: 8
+  spiritMaxBars: 3
+  deflectWindow: 0.67
+  moveSpeed: 3.38
+  runSpeedMultiplier: 2.38
+  dashSpeed: 20.4
+  dashDuration: 0.2
+  dashCooldown: 1
+  jumpForce: 13.1
+  fallSpeed: 0.48
+  rotationSpeed: 0.14
+  chargeRate: 0.6
+  dashconsume: 0.4
+  blockConsume: 0.008
+  projectileConsume: 0.41
+  reverseAttackconsume: 0.74
+  lightDamage: 7.6
+  heavyDamage: 0.31
+  lightPostureDamage: 12.68
+  heavyPostureDamage: 35
+  projectileDamage: 0
+  chargedProjectileDamage: 0
+  projectileSpiritCost: 0
+  chargedProjectileSpiritCost: 0
+  ability1: 0
+  footstepsGrass: []
+  footstepsStone: []
+  lightSwing: []
+  heavySwing: []
+  lightImpact: []
+  heavyImpact: []
+  deflectSounds: []
+  blockSounds: []
+  postureBreak: {fileID: 0}
+  limitBreak: {fileID: 0}
+  jumpGrunt: []
+  dashWhoosh: []
+  landThud: {fileID: 0}
+  animatorOverride: {fileID: 0}
+  hitSparkPrefab: {fileID: 0}
+  parryFlashPrefab: {fileID: 0}
+  projectilePrefab: {fileID: 0}
+  chargedProjectilePrefab: {fileID: 0}
+  directionArrowUp: {fileID: 7493946202043632152, guid: 30cd04ec8e16af54bb07b3a23e901b2b, type: 3}
+  directionArrowDown: {fileID: 1285632745257585699, guid: d1c265ab9b989b3428eb1d02d11710e6, type: 3}
+  directionArrowLeft: {fileID: 6572401343890626870, guid: 3684487af1a4b0a4798fc8f6e39f9c97, type: 3}
+  directionArrowRight: {fileID: 7178082862445128538, guid: 321687f595eee294da2bd981585545e1, type: 3}
