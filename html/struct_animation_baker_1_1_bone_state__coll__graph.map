@@ -1,9 +1,0 @@
-<map id="AnimationBaker.BoneState" name="AnimationBaker.BoneState">
-<area shape="rect" id="Node000001" title=" " alt="" coords="101,448,269,539"/>
-<area shape="rect" id="Node000002" href="$struct_animation_baker_1_1_bone_state_sample.html" title=" " alt="" coords="101,269,269,376"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,374,188,432,183,430,184,378"/>
-<area shape="rect" id="Node000003" href="$struct_animation_baker_1_1_bone_state_sample_1_1_vector3_s.html" title=" " alt="" coords="5,16,173,165"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="120,163,160,253,154,254,119,168"/>
-<area shape="rect" id="Node000004" href="$struct_animation_baker_1_1_bone_state_sample_1_1_quaternion_s.html" title=" " alt="" coords="197,5,365,176"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="248,173,216,255,211,252,245,178"/>
-</map>

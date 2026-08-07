@@ -1,7 +1,0 @@
-<map id="ChamplooFlowController" name="ChamplooFlowController">
-<area shape="rect" id="Node000001" title=" " alt="" coords="30,403,206,835"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,133,106,203"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="63,215,91,403,86,403,62,220"/>
-<area shape="rect" id="Node000003" href="$class_bone_flow.html" title=" " alt="" coords="130,5,234,331"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="160,328,154,386,149,385,159,333"/>
-</map>
