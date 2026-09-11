@@ -15,7 +15,7 @@ public class HurtBox : MonoBehaviour
     CharacterBase character = other.GetComponent<CharacterBase>();
     if (character == null) return;
 
-    Debug.Log("object detected"+other.name);
+    // Debug.Log("object detected"+other.name); // REMOVED: Causes GC alloc
     CharacterEvents.RaiseHitCollider(ThisPlayer, other.gameObject);
 }
     void OnTriggerExit(Collider other)

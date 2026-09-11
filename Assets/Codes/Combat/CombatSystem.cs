@@ -460,7 +460,7 @@ private IEnumerator AttackSpeedSequence()
 {
     // Windup — slow, gives player time to read the attack
     animator.speed = 0.50f; // slower for more noticeable windup
-    Debug.Log("Windup started - speed: " + animator.speed);
+    // Debug.Log("Windup started - speed: " + animator.speed); // REMOVED: Causes GC alloc
     yield return new WaitForSeconds(0.35f); // longer window
 
     // If AE_HitboxOn hasn't fired yet, partially restore

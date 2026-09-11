@@ -66,5 +66,5 @@
     "explorer.fileNesting.patterns": {
         "*.sln": "*.csproj"
     },
-    "dotnet.defaultSolution": "Game-project_Sanzukoo.sln"
+    "dotnet.defaultSolution": "3D_Arena_FightingGame.sln"
 }

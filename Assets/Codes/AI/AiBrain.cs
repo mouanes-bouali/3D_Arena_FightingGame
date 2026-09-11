@@ -71,7 +71,7 @@ void Update()
                      : Random.Range(5f, 8f);     // defensive — slower
         StartCoroutine(Rest(delay));
     }
-    Debug.Log("attacktime"+timeToAttack);
+    //Debug.Log("attacktime"+timeToAttack); // REMOVED: Causes GC alloc every frame
     
     
  

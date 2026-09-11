@@ -187,7 +187,7 @@ public abstract class AnimationController : MonoBehaviour
     // Camera/Lock-on Handlers
     protected virtual void HandleLockonON(GameObject owner, bool lockOn)
     {
-        Debug.Log("HandleLockonON received: " + lockOn + " owner: " + owner.name);
+        // Debug.Log("HandleLockonON received: " + lockOn + " owner: " + owner.name); // REMOVED: Causes GC alloc
         if (owner != gameObject) return;
         animator.SetBool("LockOn", lockOn);
     }

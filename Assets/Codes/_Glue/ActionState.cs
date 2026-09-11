@@ -27,7 +27,7 @@ public struct ActionState
   }
   public void OnDashEnd()   {canMove   = true;
   canAttack = true; 
-  canBlock  = true;
+    canBlock  = true;
     canJump   = true;}
   
     public void DisableDash()   => canDash   = false;
@@ -47,8 +47,7 @@ private bool _canBlock;
         get => _canBlock;
         set
         {
-            if (!value)
-              UnityEngine.Debug.Log($"canBlock set FALSE\n{new System.Diagnostics.StackTrace()}");
+            //if (!value) UnityEngine.Debug.Log($"canBlock set FALSE\n{new System.Diagnostics.StackTrace()}"); // REMOVED: Causes GC alloc
             _canBlock = value;
         }
     }

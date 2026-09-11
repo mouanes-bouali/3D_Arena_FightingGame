@@ -4,7 +4,7 @@ using UnityEngine;
 /// Sanzuko - The main playable character
 /// Inherits from Entity and implements combat and movement interfaces
 /// </summary>
-public class SanzukoCharacter : Entity, IMovable, ICombatant, Ihealth
+public class SanzukoCharacter : Entity, IMovable, ICombatant, IHealth
 {
     [Header("Sanzuko Settings")]
     [SerializeField] private SanzukoStats stats;
@@ -17,14 +17,26 @@ public class SanzukoCharacter : Entity, IMovable, ICombatant, Ihealth
     private MoveState moveState = MoveState.Idle;
     private combatState currentCombatState = combatState.Idle;
     
+    // Combat properties
+    private float postureGauge = 0f;
+    private float maxPostureGauge = 100f;
+    private float spiritGauge = 0f;
+    private bool isStunned = false;
+    
     // Properties for interfaces
     public MoveState MoveState => moveState;
     public combatState CurrentCombatState => currentCombatState;
     
+    // ICombatant interface implementation
+    float ICombatant.PostureGauge => postureGauge;
+    float ICombatant.MaxPostureGauge => maxPostureGauge;
+    float ICombatant.SpiritGauge => spiritGauge;
+    bool ICombatant.IsStunned => isStunned;
+    
     // IHealth interface implementation
-    int Ihealth.CurrentHealth => currentHealth;
-    int Ihealth.MaxHealth => maxHealth;
-    bool Ihealth.IsAlive => isAlive;
+    float IHealth.CurrentHP => currentHealth;
+    float IHealth.MaxHP => maxHealth;
+    bool IHealth.IsAlive => isAlive;
     
     protected override void Awake()
     {
@@ -131,20 +143,51 @@ public class SanzukoCharacter : Entity, IMovable, ICombatant, Ihealth
         currentCombatState = combatState.Idle;
     }
     
+    // ICombatant methods
+    void ICombatant.ReceivePostureDamage(float amount)
+    {
+        postureGauge += amount;
+        if (postureGauge >= maxPostureGauge)
+        {
+            postureGauge = maxPostureGauge;
+            isStunned = true;
+        }
+    }
+    
+    bool ICombatant.TryDeflect()
+    {
+        // TODO: Implement deflect logic
+        return false;
+    }
+    
+    bool ICombatant.TryAttack(AttackType type)
+    {
+        // TODO: Implement attack logic
+        return false;
+    }
+    
+    bool ICombatant.ActivateLimitBreak()
+    {
+        // TODO: Implement limit break logic
+        return false;
+    }
+    
     // IHealth implementation
-    public void takeDamage(float damage)
+    void IHealth.TakeDamage(float damage)
     {
         TakeDamage((int)damage);
     }
     
-    public void heal(float amount)
+    void IHealth.Heal(float amount)
     {
         Heal((int)amount);
     }
     
-    public bool isDead()
+    void IHealth.Die()
     {
-        return !isAlive;
+        if (!isAlive) return;
+        isAlive = false;
+        OnDeath();
     }
     
     // Expose movement logic for controller

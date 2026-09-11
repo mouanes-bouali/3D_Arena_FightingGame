@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using CameraSystem = PlayerCameraManager;
 
 /// <summary>
 /// SINGLE UNIFIED CONTROLLER FOR THE PLAYER
@@ -19,7 +20,7 @@ public class PlayerController : MonoBehaviour
     
     // ========== EXTERNAL SYSTEMS ==========
     [Header("External Systems")]
-    [SerializeField] private CameraSystem cameraSystem;
+    [SerializeField] private PlayerCameraManager cameraSystem;
     
     [Header("Visual Effects")]
     [SerializeField] private Dash dashVisuals;
@@ -60,7 +61,7 @@ public class PlayerController : MonoBehaviour
         UpdateMovementState();
         
         // Get player input
-        PlayerInputData input = inputHandler.GetCurrentInput();
+        PlayerInputData input = inputHandler.PeekInput();
         
         // Handle camera toggle
         HandleCameraToggle(input);

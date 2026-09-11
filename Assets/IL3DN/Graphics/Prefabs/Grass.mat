@@ -269,30 +269,30 @@ Material:
     - _ZTestGBuffer: 3
     - _ZTestTransparent: 4
     - _ZWrite: 1
-    - _alpha: 0.0388
-    - _height: 0.75
-    - _smothness: 0.08
+    - _alpha: 0.29
+    - _height: 1.61
+    - _smothness: 0.24
     - _windIntense: 0.26
-    - _windspeed: 1.07
+    - _windspeed: 0.1
     m_Colors:
     - _BaseColor: {r: 0.86415094, g: 0.27228904, b: 0.27228904, a: 1}
-    - _Color: {r: 0.5235849, g: 0.044455335, b: 0.044455335, a: 1}
+    - _Color: {r: 0.33293697, g: 0.41044408, b: 0.5396226, a: 1}
     - _DiffusionProfileAsset: {r: 0, g: 0, b: 0, a: 0}
     - _DoubleSidedConstants: {r: -1, g: -1, b: -1, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissiveColor: {r: 0, g: 0, b: 0, a: 1}
     - _EmissiveColorLDR: {r: 0, g: 0, b: 0, a: 1}
-    - _Hcolor: {r: 0.4528302, g: 0.18583126, b: 0.21879415, a: 0.2901961}
+    - _Hcolor: {r: 0.4792453, g: 0.114838004, b: 0.2320637, a: 0.2901961}
     - _InvPrimScale: {r: 1, g: 1, b: 0, a: 0}
     - _IridescenceThicknessRemap: {r: 0, g: 1, b: 0, a: 0}
-    - _NearFarRange: {r: 98.99, g: 126.16, b: 0, a: 0}
+    - _NearFarRange: {r: 49, g: 55.1, b: 0, a: 0}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
     - _ThicknessRemap: {r: 0, g: 1, b: 0, a: 0}
     - _TransmittanceColor: {r: 1, g: 1, b: 1, a: 1}
     - _UVDetailsMappingMask: {r: 1, g: 0, b: 0, a: 0}
     - _UVMappingMask: {r: 1, g: 0, b: 0, a: 0}
     - _UVMappingMaskEmissive: {r: 1, g: 0, b: 0, a: 0}
-    - _farcolor: {r: 0.8537736, g: 0.45097423, b: 0.39466894, a: 0.8156863}
+    - _farcolor: {r: 0.87169814, g: 0.39243978, b: 0.3272979, a: 0.8156863}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &2631442830358358621

@@ -102,12 +102,14 @@ public class PlayerInputHandler : MonoBehaviour , IInputHandler
     }
 
     public void OnAttack(InputValue value)
-    { Debug.Log("attack input");
+    { 
+        //Debug.Log("attack input"); // REMOVED: Causes GC alloc
         _currentInput.attackPressed = value.isPressed;
     }
 
     public void OnBlock(InputValue value)
-    {Debug.Log("OnBlock: " + value.isPressed);
+    {
+        //Debug.Log("OnBlock: " + value.isPressed); // REMOVED: Causes GC alloc
         _currentInput.blockPressed = value.isPressed;
     }
 
@@ -116,7 +118,8 @@ public class PlayerInputHandler : MonoBehaviour , IInputHandler
         _currentInput.runHeld = value.isPressed;
     }
     public void OnCharge(InputValue value)
-    { Debug.Log(" received: " + value.isPressed);
+    { 
+        //Debug.Log(" received: " + value.isPressed); // REMOVED: Causes GC alloc
         _currentInput.chargeonPressed = value.isPressed;
     }
 }
