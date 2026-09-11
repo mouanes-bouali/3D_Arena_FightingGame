@@ -16,7 +16,7 @@ public class HomePageManager : MonoBehaviour
 
     [Header("Scene Configuration")]
     [Tooltip("Name of the game scene to load when play is clicked")]
-    [SerializeField] private string gameSceneName = "GameScene";
+    [SerializeField] private string gameSceneName = "Map1";
     
     [Tooltip("Name of the main menu scene")]
     [SerializeField] private string mainMenuSceneName = "MainMenu";

@@ -69,9 +69,10 @@ public class PlayerMovmentController : MonoBehaviour
         dashLogic.Update(Time.deltaTime);
 
         Transform camTransform = cameraSystem is BotCameraManager ? transform : Camera.main.transform;
+        ActionChecker.Run(gameObject, !lockon);
 
         if (input.lockOnPressed && cameracoldown <= 0f)
-        {
+        { 
             lockon = !lockon;
             if (cameraSystem != null) cameraSystem.ToggleLockOn();
             CharacterEvents.RaiseCameraModeFree(gameObject, lockon);

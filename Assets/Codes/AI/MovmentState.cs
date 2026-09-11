@@ -103,6 +103,13 @@ public class MovingM : States
             return;
         }
 
+        // When close to player, use strafe movement for better animations
+        if (blackBoard.playerDistance < 4f)
+        {
+            aiBrain.movementFSM.TransitionTo(AiMovementStateNames.Strafing);
+            return;
+        }
+
         // advance toward player
         Vector3 dir = (blackBoard.playerPosition
                       - aiBrain.transform.position).normalized;
@@ -184,7 +191,8 @@ public class LungingM : States
 }
 
 // =====================================================================
-// STRAFING M — new, defensive movement
+// STRAFING M — movement state for close-range circling
+// Used by both offensive and defensive modes when close to player
 // =====================================================================
 public class StrafingM : States
 {
@@ -208,13 +216,6 @@ public class StrafingM : States
             return;
         }
 
-        // mode switched to offensive
-        if (aiBrain.currentMode == AIMode.Offensive)
-        {
-            aiBrain.movementFSM.TransitionTo(AiMovementStateNames.Moving);
-            return;
-        }
-
         if (blackBoard.myPostureBroken)
         {
             aiBrain.movementFSM.TransitionTo(AiMovementStateNames.BackingOff);
@@ -228,8 +229,18 @@ public class StrafingM : States
             return;
         }
 
-        // strafe sideways
-        aiInput.MoveAxis = new Vector2(strafeDirection, 0f);
+        // Only switch back to Moving when far enough and in offensive mode
+        // Use hysteresis (5f threshold) to prevent rapid switching
+        if (aiBrain.currentMode == AIMode.Offensive && blackBoard.playerDistance > 5f)
+        {
+            aiBrain.movementFSM.TransitionTo(AiMovementStateNames.Moving);
+            return;
+        }
+
+        // strafe sideways - compute perpendicular direction to player
+        Vector3 dirToPlayer = (blackBoard.playerPosition - aiBrain.transform.position).normalized;
+        Vector3 strafeVector = Vector3.Cross(dirToPlayer, Vector3.up) * strafeDirection;
+        aiInput.MoveAxis = new Vector2(strafeVector.x, strafeVector.z);
 
         // flip direction periodically
         strafeTimer -= Time.deltaTime;

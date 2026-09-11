@@ -56,6 +56,9 @@ private const float PARRY_PRESS_WINDOW = 0.25f;
     private CharacterBase characterBase;// ~0.333s – limits coroutine spam
 
     private IInputHandler inputHandler;
+    private Animator animator;
+    private Coroutine restoreSpeedCoroutine;
+    private Coroutine attackSpeedCoroutine;
 
     private bool canClear= false;
     public bool isAttacking=false;
@@ -116,6 +119,7 @@ private const float PARRY_PRESS_WINDOW = 0.25f;
     void Start()
     { 
         cameraManager = GetComponent<ICameraManager>();
+        animator = GetComponent<Animator>();
         hurtbox.enabled = false;
         characterBase = GetComponent<CharacterBase>();
         hurtBoxGameObject.GetComponent<HurtBox>().SetSelf(gameObject);
@@ -180,6 +184,11 @@ if (parryPressTimer > 0f)
        if (input.attackPressed && ActionChecker.CheckCanAttack(gameObject))
         {Debug.Log("can attack"+ActionChecker.CheckCanAttack(gameObject));
              isAttacking = true;
+             // Cancel any leftover coroutines from previous attack
+             if (restoreSpeedCoroutine != null) StopCoroutine(restoreSpeedCoroutine);
+             if (attackSpeedCoroutine != null) StopCoroutine(attackSpeedCoroutine);
+             animator.speed = 1f; // clean slate before new windup
+             attackSpeedCoroutine = StartCoroutine(AttackSpeedSequence());
             ActionChecker.OnAttack(gameObject);
                 ActionChecker.DisableAttack(gameObject);
                 Debug.Log($"Attack check - inputHandler type: {inputHandler?.GetType().Name}, is AI: {inputHandler is AIInputHandler}");
@@ -278,6 +287,8 @@ if (parryPressTimer > 0f)
     // =====================================================================
     public void AE_HitboxOn()
     {
+        Debug.Log("HitboxOn fired - speed: " + animator.speed);
+        animator.speed = 1f;          // snap to normal on strike
         hurtbox.enabled=true;
   
         // Show the direction of this attack
@@ -290,6 +301,7 @@ if (parryPressTimer > 0f)
 
     public void AE_HitboxOff()
     {
+        animator.speed = 0.85f;       // slightly slow recovery
         hurtbox.enabled=false;
       
          ActionChecker.EnableAttack(gameObject);
@@ -300,6 +312,8 @@ if (parryPressTimer > 0f)
          isAttacking=false;
          
          // clear after attack ends
+        if (restoreSpeedCoroutine != null) StopCoroutine(restoreSpeedCoroutine);
+        restoreSpeedCoroutine = StartCoroutine(RestoreAnimatorSpeed(0.3f));
        
     }
     public void SetCharacterBase(CharacterBase character)
@@ -381,30 +395,37 @@ if (parryPressTimer > 0f)
     lightPostureDamage=profile.lightPostureDamage;
 }
 
- private IEnumerator DashForward(float moveDistance)
+private IEnumerator DashForward(float moveDistance)
 {
     float timer = 0f;
-    Vector3 startPosition  = transform.position;
-    Vector3 targetPosition;
+    Vector3 startPosition = transform.position;
 
     Transform enemy = cameraManager.GetEnemy();
-
-    if (enemy != null && cameraManager.ActiveMode is LockOnCameraMode)
-    {
-        // locked on — dash toward enemy
-        Vector3 dirToEnemy = (enemy.position - transform.position).normalized;
-        targetPosition     = startPosition + dirToEnemy * moveDistance;
-    }
-    else
-    {
-        // free look — dash forward
-        targetPosition = startPosition + transform.forward * moveDistance;
-    }
+    bool isLockedOn = enemy != null && cameraManager.ActiveMode is LockOnCameraMode;
 
     while (timer < moveDuration)
-    {if(!canDashAttack)yield break;
+    {
+        if (!canDashAttack) yield break;
+        
         timer += Time.deltaTime;
-        transform.position = Vector3.Lerp(startPosition, targetPosition, timer / moveDuration);
+        float t = timer / moveDuration;
+        
+        if (isLockedOn && enemy != null)
+        {
+            // Track enemy position during dash - attack follows the player
+            Vector3 currentEnemyPos = enemy.position;
+            currentEnemyPos.y = startPosition.y; // Keep same Y level
+            Vector3 dirToEnemy = (currentEnemyPos - startPosition).normalized;
+            Vector3 currentTargetPos = startPosition + dirToEnemy * moveDistance;
+            transform.position = Vector3.Lerp(startPosition, currentTargetPos, t);
+        }
+        else
+        {
+            // Free look — dash in original forward direction
+            Vector3 targetPosition = startPosition + transform.forward * moveDistance;
+            transform.position = Vector3.Lerp(startPosition, targetPosition, t);
+        }
+        
         yield return null;
     }
 }
@@ -435,6 +456,24 @@ private IEnumerator DashBackward(float distance)
         yield return null;
     }
 }
+private IEnumerator AttackSpeedSequence()
+{
+    // Windup — slow, gives player time to read the attack
+    animator.speed = 0.50f; // slower for more noticeable windup
+    Debug.Log("Windup started - speed: " + animator.speed);
+    yield return new WaitForSeconds(0.35f); // longer window
+
+    // If AE_HitboxOn hasn't fired yet, partially restore
+    // so we're never stuck waiting indefinitely
+    
+}
+
+private IEnumerator RestoreAnimatorSpeed(float delay)
+{
+    yield return new WaitForSeconds(delay);
+    animator.speed = 1f;
+}
+
 private IEnumerator DelayedAttack(AttackDirection dir)
 {
     yield return null; // ← wait one frame
@@ -442,20 +481,21 @@ private IEnumerator DelayedAttack(AttackDirection dir)
 }
 public void ForceResetAttack()
 {
+    animator.speed = 1f;          // always restore on force reset
     hurtbox.enabled  = false;
     isAttacking      = false;
     isParryWindowOpen = false;
     StopAllCoroutines(); // kills any direction reader coroutine mid-read
 }
     void OnTriggerEnter(Collider other)
-    {
-       if(other.CompareTag("Player"))
-        canDashAttack= false;
-        
-    }
-    void OnTriggerExit(Collider other)
-    {if(other.CompareTag("Player"))
-          canDashAttack= true;
-    }
+{
+    if (other.CompareTag("Player") && other.gameObject != gameObject)
+        canDashAttack = false;
+}
+void OnTriggerExit(Collider other)
+{
+    if (other.CompareTag("Player") && other.gameObject != gameObject)
+        canDashAttack = true;
+}
 
 }

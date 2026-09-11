@@ -11,19 +11,18 @@ Material:
   m_Shader: {fileID: -6465566751694194690, guid: 8f3d6284345cf3843a79dfc41855380f, type: 3}
   m_Parent: {fileID: 2100000, guid: b70cd4f76ffa97244ada6815ca67d34c, type: 2}
   m_ModifiedSerializedProperties: 26
-  m_ValidKeywords:
+  m_ValidKeywords: []
+  m_InvalidKeywords:
   - _DISABLE_SSR_TRANSPARENT
+  - _EMISSION
   - _ENABLE_FOG_ON_TRANSPARENT
   - _SURFACE_TYPE_TRANSPARENT
-  m_InvalidKeywords:
-  - _EMISSION
   m_LightmapFlags: 1
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: 3000
   stringTagMap:
     MotionVector: User
-    RenderType: Transparent
   disabledShaderPasses:
   - MOTIONVECTORS
   - TransparentDepthPrepass
@@ -42,6 +41,7 @@ Material:
     - _DoubleSidedGIMode: 0
     - _DoubleSidedNormalMode: 2
     - _EnableFogOnTransparent: 1
+    - _QueueControl: 1
     - _ReceivesSSRTransparent: 0
     - _RenderQueueType: 3
     - _StencilRefDepth: 0

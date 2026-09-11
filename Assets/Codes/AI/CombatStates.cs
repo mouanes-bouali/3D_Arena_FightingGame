@@ -90,9 +90,8 @@ public class EngagingC : States
             return;
         }
 
-        // charge only when safe and spirit empty
-        if (blackBoard.mySpiritLow && !blackBoard.playerIsAttacking
-            && !blackBoard.playerInRange)
+        // charge only when safe (player far enough and not attacking)
+        if (blackBoard.mySpiritLow && blackBoard.playerSafeToCharge)
         {
             aiBrain.combatFSM.TransitionTo(AiCombatstateNames.Charging);
             return;
@@ -186,6 +185,7 @@ public class DefendingC : States
 
     public override void Start()
     {
+        aiInput.AttackPressed = false; // Safety reset
         // decide defend direction based on player attack
         AttackDirection dir = decider.DecideDefend(blackBoard.playerAttackDirection);
        
@@ -269,6 +269,7 @@ public class StunnedC : States
         aiInput.AttackPressed = false;
         aiInput.BlockPressed  = false;
         stunTimer             = 2f;
+        aiBrain.ResetAttackTimer(2f); // Prevent immediate attack after stun
     }
 
     public override void Tick()
@@ -302,11 +303,9 @@ public class ChargingC : States
         if (blackBoard.mySpirit >= 3.0f || blackBoard.myPostureBroken)
             aiBrain.combatFSM.TransitionTo(AiCombatstateNames.Engaging);
 
-        // still vulnerable — go defensive if player attacks
-        if (blackBoard.playerIsAttacking && blackBoard.playerInRange)
-            aiBrain.combatFSM.TransitionTo(AiCombatstateNames.Defending);
-        if(blackBoard.playerInAttackRange)
-        aiBrain.combatFSM.TransitionTo(AiCombatstateNames.Engaging);    
+        // stop charging if player is no longer safe (too close or attacking)
+        if (!blackBoard.playerSafeToCharge)
+            aiBrain.combatFSM.TransitionTo(AiCombatstateNames.Engaging);
     }
 
     public override void Exit()

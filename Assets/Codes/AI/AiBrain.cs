@@ -77,6 +77,11 @@ void Update()
  
 }
 
+    public void ResetAttackTimer(float newTime)
+    {
+        timeToAttack = newTime;
+    }
+
     private void UpdateMode()
     {
         float hpRatio = myBase.CurrentHP / myBase.MaxHP;
@@ -98,10 +103,14 @@ void Update()
         modeTimer -= Time.deltaTime;
         if (modeTimer <= 0f)
         {
-            if (Random.value < modeSwitchChance)
+            // Only allow random mode switching when player is not in attack range
+            // This prevents rapid mode switching during active close combat
+            if (!blackBoard.playerInAttackRange && Random.value < modeSwitchChance)
+            {
                 currentMode = currentMode == AIMode.Offensive
                             ? AIMode.Defensive
                             : AIMode.Offensive;
+            }
             modeTimer = modeSwitchInterval;
         }
     }

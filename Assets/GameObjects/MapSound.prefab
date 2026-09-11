@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7830724171408698439
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7028211557674820971}
+  - component: {fileID: 4266022120538055921}
+  m_Layer: 0
+  m_Name: MapSound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7028211557674820971
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7830724171408698439}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -11.704662, y: 41.84427, z: 23.436886}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4266022120538055921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7830724171408698439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 725d2ae03412c844c8344e805ed5a50d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainThemeClip: {fileID: 8300000, guid: 6a38df3230fd77945bca982b76fe2cc6, type: 3}
+  mainThemeVolume: 0.427
+  mainThemeLoop: 1
+  ambientClips:
+  - {fileID: 8300000, guid: b2e4451ba0c09d944a266d385928aef8, type: 3}
+  - {fileID: 8300000, guid: 83bf6d47d73242b40b0c81bd55a1aaa4, type: 3}
+  ambientVolumes:
+  - 0.05
+  - 0.1
+  ambientLoops: 0101
+  birdsScatterClip: {fileID: 8300000, guid: d075dc87c5731f84b9901c46989a8832, type: 3}
+  birdsScatterVolume: 0

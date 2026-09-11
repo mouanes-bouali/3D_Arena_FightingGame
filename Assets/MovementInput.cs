@@ -90,21 +90,32 @@ public class MovementInput : MonoBehaviour
         // Update wantsToRun based on shift key
         wantsToRun = Keyboard.current.leftShiftKey.isPressed;
 
-        // Allow running if grounded OR if we were already running and just became airborne
-        // This prevents the running state from flickering during small ground detection issues
-        if (isGrounded)
+        // Check if player is in strafe stance (moving sideways)
+        bool isStrafing = Mathf.Abs(moveAxis.x) > 0.5f && Mathf.Abs(moveAxis.x) > Mathf.Abs(moveAxis.y);
+
+        // Disable running when in strafe stance mode
+        if (isStrafing)
         {
-            isRunning = wantsToRun;
+            isRunning = false;
         }
         else
         {
-            // Keep running state if we were running and just became airborne briefly
-            // Only stop running if player releases shift key
-            if (!wantsToRun)
+            // Allow running if grounded OR if we were already running and just became airborne
+            // This prevents the running state from flickering during small ground detection issues
+            if (isGrounded)
             {
-                isRunning = false;
+                isRunning = wantsToRun;
             }
-            // Otherwise maintain the current running state during brief airborne moments
+            else
+            {
+                // Keep running state if we were running and just became airborne briefly
+                // Only stop running if player releases shift key
+                if (!wantsToRun)
+                {
+                    isRunning = false;
+                }
+                // Otherwise maintain the current running state during brief airborne moments
+            }
         }
     }
 

@@ -33,6 +33,13 @@ public static void Register(GameObject owner)
         state.canRun = false;
         states[owner] = state;
     }
+    public static void Run(GameObject owner,bool canRun)
+    {
+        EnsureExists(owner);
+        var state = states[owner];
+        state.canRun = canRun;
+        states[owner] = state;
+    }
 
     public static void EnableRun(GameObject owner)
     {

@@ -93,14 +93,7 @@ public class PlayerMovementLogic : IMovable
             isRunning = false;
             return true;
         }
-        else if (jumpsnumber < 2) // Double jump
-        {
-            verticalVel = jumpForce;
-            jumpsnumber++;
-            isRunning = false;
-            return true;
-        }
-        
+       
         return false;
     }
     

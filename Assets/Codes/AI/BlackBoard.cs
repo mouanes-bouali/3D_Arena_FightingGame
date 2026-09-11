@@ -22,6 +22,7 @@ public class BlackBoard
             // ← new
     public bool            parryWindowOpen;
     public bool            lockOnPlayer = false;
+    public bool            playerSafeToCharge; // true when playerDistance > 6f AND !playerIsAttacking
 
     public bool playerJustEnteredRange { get; private set; }
     public bool playerJustLeftRange    { get; private set; }
@@ -89,6 +90,9 @@ public class BlackBoard
         mySpiritLow         = mySpirit < LOW_SPIRIT_THRESHOLD; // ← new
         myCanAttack         = ActionChecker.CheckCanAttack(selfGO);
         myCanBlock          = ActionChecker.CheckCanBlock(selfGO);
+
+        // Safe to charge only when player is far enough and not attacking
+        playerSafeToCharge  = playerDistance > 6f && !playerIsAttacking;
 
         playerJustEnteredRange = !wasInRange && playerInRange;
         playerJustLeftRange    =  wasInRange && !playerInRange;
